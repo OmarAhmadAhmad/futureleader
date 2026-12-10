@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رائد المستقبل | المنصة التعليمية التفاعلية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #f0fdfa;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.7; }
+    header {
+      background: var(--primary); color: #fff; padding: 16px 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    header h1 { margin: 0; font-size: 1.4rem; }
+    .container { max-width: 1050px; margin: 24px auto; padding: 0 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px; margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .btn {
+      background: var(--primary); color: #fff; border: none; padding: 10px 18px;
+      border-radius: 10px; cursor: pointer; font-size: 1rem; font-weight: 700;
+      transition: 0.2s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: transparent; color: var(--primary); border: 1.5px solid var(--primary);
+    }
+    .btn-outline:hover { background: var(--primary-light); }
+    input, select, textarea {
+      width: 100%; padding: 11px 14px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-size: 1rem; margin-top: 6px; margin-bottom: 14px;
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .section-card {
+      border: 2px solid var(--border); border-radius: var(--radius); padding: 20px;
+      cursor: pointer; transition: 0.2s; background: #fff;
+    }
+    .section-card:hover { border-color: var(--primary); background: var(--primary-light); }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 700; background: var(--primary-light); color: var(--primary);
+    }
+    .hidden { display: none !important; }
+    .story-box {
+      background: var(--primary-light); border-right: 4px solid var(--primary);
+      padding: 20px; border-radius: 10px; font-size: 1.15rem; margin: 16px 0;
+    }
+    .option-btn {
+      display: block; width: 100%; text-align: right; padding: 12px 16px;
+      margin-bottom: 10px; border: 1.5px solid var(--border); border-radius: 10px;
+      background: #fff; cursor: pointer; font-size: 1rem;
+    }
+    .option-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; font-weight: 700; }
+    .option-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tab { padding: 8px 16px; border-radius: 10px; border: 1.5px solid var(--border); background: #fff; cursor: pointer; font-weight: 700; }
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>رائد المستقبل</h1>
+    <small id="userRoleLabel">بوابة المعلمين وتحدي القراءة التفاعلي</small>
+  </div>
+  <button id="logoutBtn" class="btn btn-outline hidden" style="background:#fff;" onclick="logout()">تسجيل الخروج</button>
+</header>
+
+<div class="container">
+
+  <!-- 1. شاشة تسجيل الدخول بالكود -->
+  <div id="loginView" class="card" style="max-width: 480px; margin: 40px auto;">
+    <h2 style="margin-top:0;">تسجيل الدخول بالكود</h2>
+    <p style="color:var(--muted);">أدخل كود المعلم الخاص بتخصصك، أو كود الطالب للدخول إلى تحدي القراءة.</p>
+    <label>كود الدخول</label>
+    <input type="text" id="accessCode" placeholder="مثال: READ-101 أو STU-01" />
+    <button class="btn" style="width:100%;" onclick="handleLogin()">دخول إلى المنصة</button>
+    <div style="margin-top:16px; font-size:0.9rem; color:var(--muted); background:#f1f5f9; padding:12px; border-radius:10px;">
+      <strong>أكواد تجريبية جاهزة:</strong><br>
+      • معلم القراءة: <code>READ-101</code><br>
+      • معلم المواهب: <code>TALENT-101</code><br>
+      • معلم التعليم: <code>EDU-101</code><br>
+      • طالب (تحدي القراءة): <code>STU-01</code>
+    </div>
+  </div>
+
+  <!-- 2. لوحة المعلم الرئيسية (الأقسام الثلاثة) -->
+  <div id="teacherHomeView" class="hidden">
+    <div class="card">
+      <h2 style="margin-top:0;">مرحباً بك في بوابة المعلم</h2>
+      <p style="color:var(--muted);">اختر القسم المخصص لك لبدء الشرح والتفاعل مع الطلاب.</p>
+      <div class="grid-3">
+        <div class="section-card" onclick="openReadingSection('teacher')">
+          <span class="badge">متاح الآن</span>
+          <h3>1. قسم القراءة (الوجبة الرابعة)</h3>
+          <p>مكتبة القصص التفاعلية (HTML + PDF)، المستويات الثلاثة، وأدوات غرس حب القراءة.</p>
+        </div>
+        <div class="section-card" onclick="alert('سيتم تفعيل قسم المواهب والمهارات في المرحلة الثانية مباشرة بعد القراءة.')">
+          <span class="badge">المرحلة 2</span>
+          <h3>2. قسم المواهب والمهارات</h3>
+          <p>الرسم، الإلقاء، الخط، المسرح، الإسعافات الأولية، العرض، والثقة بالنفس.</p>
+        </div>
+        <div class="section-card" onclick="alert('سيتم تفعيل قسم التعليم (العلوم والدراسات) في المرحلة الثالثة.')">
+          <span class="badge">المرحلة 3</span>
+          <h3>3. قسم التعليم</h3>
+          <p>العلوم التفاعلية والدراسات الاجتماعية المصورة والواقعية للمعلم.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. قسم القراءة التفاعلي (للمعلم والطالب) -->
+  <div id="readingView" class="hidden">
+    <div class="tabs">
+      <button class="tab active" id="tabLibrary" onclick="switchReadingTab('library')">مكتبة القصص التفاعلية</button>
+      <button class="tab" id="tabTraining" onclick="switchReadingTab('training')">البرنامج التدريبي للمعلم</button>
+      <button class="tab" id="tabGenerator" onclick="switchReadingTab('generator')">مولّد برومبت القصص</button>
+    </div>
+
+    <!-- أ) مكتبة القصص والقارئ -->
+    <div id="libraryPane">
+      <div class="card">
+        <h3 style="margin-top:0;">تصفية القصص حسب المستوى والمجال</h3>
+        <div class="grid-3">
+          <div>
+            <label>المستوى</label>
+            <select id="filterLevel" onchange="renderStoriesList()">
+              <option value="all">جميع المستويات</option>
+              <option value="1">المستوى الأول (تأسيسي)</option>
+              <option value="2">المستوى الثاني (متوسط)</option>
+              <option value="3">المستوى الثالث (متقدم)</option>
+            </select>
+          </div>
+          <div>
+            <label>المجال</label>
+            <select id="filterCategory" onchange="renderStoriesList()">
+              <option value="all">جميع المجالات</option>
+              <option value="علمية">علمية</option>
+              <option value="ثقافية">ثقافية</option>
+              <option value="تاريخية">تاريخية</option>
+              <option value="أدبية">أدبية</option>
+            </select>
+          </div>
+        </div>
+        <div id="storiesGrid" class="grid-3" style="margin-top:14px;"></div>
+      </div>
+
+      <!-- قارئ القصة النشط -->
+      <div id="storyReaderCard" class="card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <span class="badge" id="readerMeta"></span>
+            <h2 id="readerTitle" style="margin:8px 0 0;"></h2>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline" onclick="speakStory()">استمع للقصة</button>
+            <a id="readerPdfLink" href="#" target="_blank" class="btn btn-outline" style="text-decoration:none;">فتح نسخة PDF</a>
+          </div>
+        </div>
+
+        <div class="story-box" id="readerContent"></div>
+
+        <h4>تفاعل الفهم القرائي:</h4>
+        <p id="readerQuestion" style="font-weight:700;"></p>
+        <div id="readerOptions"></div>
+        <p id="quizFeedback" style="font-weight:700;"></p>
+
+        <div style="background:#fffbeb; border:1.5px solid #f59e0b; padding:16px; border-radius:10px; margin-top:16px;">
+          <strong>نشاط «الوجبة الرابعة» وتحدي القراءة:</strong>
+          <p id="readerChallenge" style="margin:6px 0 0;"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ب) البرنامج التدريبي للمعلم -->
+    <div id="trainingPane" class="card hidden">
+      <h3 style="margin-top:0;">البرنامج التدريبي للمعلم: كيف نغرس حب القراءة؟</h3>
+      <p style="color:var(--muted);">هذا القسم مخصص لعرض خطوات برنامجك التدريبي للمعلمين حول توظيف القصة كـ «وجبة رابعة» وإدارة النقاش التفاعلي داخل الحصة. أرسل لي محاور البرنامج لنضعها هنا كاملة.</p>
+    </div>
+
+    <!-- ج) مولّد برومبت القصص -->
+    <div id="generatorPane" class="card hidden">
+      <h3 style="margin-top:0;">مولّد أمر إنشاء قصة جاهزة من ملفاتك (NotebookLM / Gemini)</h3>
+      <div class="grid-3">
+        <div>
+          <label>عنوان أو فكرة القصة من خطتك</label>
+          <input type="text" id="genTopic" placeholder="مثال: رحلة قطرة ماء أو مكتبة الإسكندرية" />
+        </div>
+        <div>
+          <label>المستوى</label>
+          <select id="genLevel">
+            <option value="1">المستوى الأول</option>
+            <option value="2">المستوى الثاني</option>
+            <option value="3">المستوى الثالث</option>
+          </select>
+        </div>
+        <div>
+          <label>المجال</label>
+          <select id="genCategory">
+            <option value="علمية">علمية</option>
+            <option value="ثقافية">ثقافية</option>
+            <option value="تاريخية">تاريخية</option>
+            <option value="أدبية">أدبية</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn" onclick="buildStoryPrompt()">توليد الأمر الجاهز</button>
+      <textarea id="generatedPromptOutput" rows="8" readonly style="margin-top:12px; background:#f8fafc;"></textarea>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // قاعدة بيانات قصص تجريبية (تُنقل لاحقاً إلى ملف stories.json لتتسع لـ 100 قصة لكل فرع)
+  const STORIES = [
+    {
+      id: 1,
+      title: "سر النجمة التي لا تنام",
+      level: "1",
+      category: "علمية",
+      pdfUrl: "pdfs/story-1.pdf",
+      text: "في ليلة صافية، نظر سامي من نافذته إلى السماء وسأل معلمه في اليوم التالي: لماذا تلمع النجوم في الليل وتختفي في النهار؟ ابتسم المعلم وقال: النجوم لا تذهب إلى أي مكان يا سامي، لكن ضوء الشمس القوي في النهار يغطي على ضوئها البعيد، تماماً مثل مصباح صغير تضعه تحت ضوء الشمس الساطع.",
+      question: "لماذا لا نرى النجوم في السماء أثناء النهار؟",
+      options: [
+        "لأن النجوم تنام في النهار",
+        "لأن ضوء الشمس القوي يغطي على ضوئها البعيد",
+        "لأن السحب تخفيها دائماً"
+      ],
+      correctIndex: 1,
+      challenge: "ارسم في دفترك شكل السماء ليلاً ونهاراً، واكتب جملة واحدة تعلمتها اليوم."
+    },
+    {
+      id: 2,
+      title: "حكاية ورق البردي في مصر القديمة",
+      level: "2",
+      category: "تاريخية",
+      pdfUrl: "pdfs/story-2.pdf",
+      text: "على ضفاف نهر النيل، ابتكر المصريون القدماء طريقة ذكية لتسجيل علومهم وقصصهم. استخدموا سيقان نبات البردي، فشقّوها إلى شرائح رفيعة، ثم رصّوها وضغطوها حتى أصبحت أوراقاً متينة صمدت آلاف السنين لتروي لنا حضارة الأجداد.",
+      question: "ما النبات الذي صنع منه المصريون القدماء الورق؟",
+      options: [
+        "نبات البردي",
+        "نبات القطن",
+        "نبات القمح"
+      ],
+      correctIndex: 0,
+      challenge: "تخيّل أنك كاتب في مصر القديمة، ما أول نصيحة ستكتبها على ورقة البردي لأطفال المستقبل؟"
+    }
+  ];
+
+  let currentRole = null;
+
+  function handleLogin() {
+    const code = document.getElementById('accessCode').value.trim().toUpperCase();
+    if (!code) return alert("من فضلك أدخل كود الدخول.");
+
+    if (code.startsWith("STU-")) {
+      currentRole = "student";
+      document.getElementById('userRoleLabel').textContent = "بوابة الطالب • تحدي القراءة والوجبة الرابعة (" + code + ")";
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('logoutBtn').classList.remove('hidden');
+      openReadingSection('student');
+    } else if (code.startsWith("READ-") || code.startsWith("TALENT-") || code.startsWith("EDU-")) {
+      currentRole = "teacher";
+      document.getElementById('userRoleLabel').textContent = "بوابة المعلم (" + code + ")";
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('logoutBtn').classList.remove('hidden');
+      document.getElementById('teacherHomeView').classList.remove('hidden');
+    } else {
+      alert("الكود غير صحيح. جرّب READ-101 للمعلم أو STU-01 للطالب.");
+    }
+  }
+
+  function logout() {
+    location.reload();
+  }
+
+  function openReadingSection(role) {
+    document.getElementById('teacherHomeView').classList.add('hidden');
+    document.getElementById('readingView').classList.remove('hidden');
+    if (role === 'student') {
+      document.getElementById('tabTraining').classList.add('hidden');
+      document.getElementById('tabGenerator').classList.add('hidden');
+    }
+    renderStoriesList();
+  }
+
+  function switchReadingTab(tab) {
+    ['library', 'training', 'generator'].forEach(t => {
+      document.getElementById(t + 'Pane').classList.toggle('hidden', t !== tab);
+      document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('active', t === tab);
+    });
+  }
+
+  function renderStoriesList() {
+    const level = document.getElementById('filterLevel').value;
+    const cat = document.getElementById('filterCategory').value;
+    const grid = document.getElementById('storiesGrid');
+    grid.innerHTML = "";
+
+    const filtered = STORIES.filter(s =>
+      (level === 'all' || s.level === level) &&
+      (cat === 'all' || s.category === cat)
+    );
+
+    filtered.forEach(story => {
+      const div = document.createElement('div');
+      div.className = 'section-card';
+      div.innerHTML = `
+        <span class="badge">المستوى ${story.level} • ${story.category}</span>
+        <h4>${story.title}</h4>
+        <button class="btn btn-outline">افتح القصة والتفاعل</button>
+      `;
+      div.onclick = () => openStory(story);
+      grid.appendChild(div);
+    });
+  }
+
+  let activeStoryText = "";
+
+  function openStory(story) {
+    activeStoryText = story.text;
+    document.getElementById('storyReaderCard').classList.remove('hidden');
+    document.getElementById('readerMeta').textContent = `المستوى ${story.level} | مجال: ${story.category}`;
+    document.getElementById('readerTitle').textContent = story.title;
+    document.getElementById('readerContent').textContent = story.text;
+    document.getElementById('readerPdfLink').href = story.pdfUrl;
+    document.getElementById('readerQuestion').textContent = story.question;
+    document.getElementById('readerChallenge').textContent = story.challenge;
+    document.getElementById('quizFeedback').textContent = "";
+
+    const optsDiv = document.getElementById('readerOptions');
+    optsDiv.innerHTML = "";
+    story.options.forEach((opt, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.textContent = opt;
+      btn.onclick = () => {
+        if (idx === story.correctIndex) {
+          btn.classList.add('correct');
+          document.getElementById('quizFeedback').textContent = "أحسنت! إجابة صحيحة وممتازة.";
+        } else {
+          btn.classList.add('wrong');
+          document.getElementById('quizFeedback').textContent = "حاول مرة أخرى بعد إعادة قراءة الفقرة.";
+        }
+      };
+      optsDiv.appendChild(btn);
+    });
+    document.getElementById('storyReaderCard').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function speakStory() {
+    if (!('speechSynthesis' in window)) return alert("المتصفح لا يدعم القراءة الصوتية.");
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(activeStoryText);
+    utter.lang = 'ar-SA';
+    utter.rate = 0.9;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function buildStoryPrompt() {
+    const topic = document.getElementById('genTopic').value || "موضوع القصة";
+    const level = document.getElementById('genLevel').value;
+    const cat = document.getElementById('genCategory').value;
+
+    const prompt = `بناءً على خطتي التعليمية المرفقة، اكتب قصة تربوية للأطفال في المرحلة الابتدائية حول: "${topic}".
+- المستوى: المستوى ${level}
+- المجال: ${cat}
+- الأسلوب: لغة عربية فصحى بسيطة ومشوقة تعزز حب القراءة كـ "وجبة رابعة يومية".
+- أخرج النتيجة بصيغة JSON مطابقة تماماً لهذا القالب لإضافتها مباشرة في منصة رائد المستقبل:
+{
+  "title": "عنوان القصة",
+  "level": "${level}",
+  "category": "${cat}",
+  "text": "نص القصة كاملاً في فقرات واضحة",
+  "question": "سؤال فهم قرائي مباشر",
+  "options": ["اختيار 1", "اختيار 2", "اختيار 3"],
+  "correctIndex": 0,
+  "challenge": "نشاط تطبيقي قصير للوجبة الرابعة"
+}`;
+    document.getElementById('generatedPromptOutput').value = prompt;
+  }
+</script>
+
+</body>
+</html>
