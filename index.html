@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>رائد المستقبل | المنصة التعليمية التفاعلية</title>
+  <title>رائد المستقبل | Future Leader - المنصة التعليمية التفاعلية</title>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #0f766e;
       --primary-dark: #115e59;
       --primary-light: #f0fdfa;
+      --accent: #f59e0b;
       --bg: #f8fafc;
       --surface: #ffffff;
       --text: #1e293b;
@@ -18,13 +19,19 @@
       --radius: 14px;
     }
     * { box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.7; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.75; }
     header {
-      background: var(--primary); color: #fff; padding: 16px 24px;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      background: var(--primary); color: #fff; padding: 14px 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      border-bottom: 4px solid var(--accent);
     }
-    header h1 { margin: 0; font-size: 1.4rem; }
-    .container { max-width: 1050px; margin: 24px auto; padding: 0 16px; }
+    .brand-wrap { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 54px; height: 54px; border-radius: 50%; background: #fff;
+      padding: 3px; object-fit: contain; border: 2px solid var(--accent);
+    }
+    header h1 { margin: 0; font-size: 1.35rem; }
+    .container { max-width: 1080px; margin: 24px auto; padding: 0 16px; }
     .card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 24px; margin-bottom: 20px;
@@ -32,19 +39,18 @@
     }
     .btn {
       background: var(--primary); color: #fff; border: none; padding: 10px 18px;
-      border-radius: 10px; cursor: pointer; font-size: 1rem; font-weight: 700;
-      transition: 0.2s;
+      border-radius: 10px; cursor: pointer; font-size: 1rem; font-weight: 700; transition: 0.2s;
     }
     .btn:hover { background: var(--primary-dark); }
-    .btn-outline {
-      background: transparent; color: var(--primary); border: 1.5px solid var(--primary);
-    }
+    .btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
     .btn-outline:hover { background: var(--primary-light); }
+    .btn-accent { background: var(--accent); color: #0f172a; }
     input, select, textarea {
       width: 100%; padding: 11px 14px; border: 1.5px solid var(--border);
       border-radius: 10px; font-size: 1rem; margin-top: 6px; margin-bottom: 14px;
     }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
     .section-card {
       border: 2px solid var(--border); border-radius: var(--radius); padding: 20px;
       cursor: pointer; transition: 0.2s; background: #fff;
@@ -67,30 +73,68 @@
     .option-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; font-weight: 700; }
     .option-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
     .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
-    .tab { padding: 8px 16px; border-radius: 10px; border: 1.5px solid var(--border); background: #fff; cursor: pointer; font-weight: 700; }
+    .tab { padding: 9px 16px; border-radius: 10px; border: 1.5px solid var(--border); background: #fff; cursor: pointer; font-weight: 700; }
     .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .unit-box {
+      border: 1.5px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; background: #fff;
+    }
+    .unit-box h4 { margin-top: 0; color: var(--primary-dark); font-size: 1.15rem; }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+    .pill { background: #f1f5f9; padding: 4px 12px; border-radius: 999px; font-size: 0.9rem; font-weight: 600; }
+    .quiz-item { background: #f8fafc; padding: 14px; border-radius: 10px; margin-bottom: 12px; border: 1px solid var(--border); }
+    .quiz-item label { display: block; padding: 6px 0; cursor: pointer; }
+
+    /* تنسيق شهادة المعلم */
+    .certificate-frame {
+      border: 8px double var(--primary);
+      outline: 3px solid var(--accent);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
+      margin-top: 20px;
+    }
+    .cert-logo { width: 95px; height: 95px; object-fit: contain; margin-bottom: 8px; }
+    .cert-title { font-size: 1.8rem; font-weight: 800; color: var(--primary-dark); margin: 6px 0; }
+    .cert-name { font-size: 1.6rem; font-weight: 800; color: #0f172a; border-bottom: 2px dashed var(--accent); display: inline-block; padding: 4px 24px; margin: 12px 0; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #certificateBox, #certificateBox * { visibility: visible; }
+      #certificateBox { position: fixed; inset: 0; margin: 0; width: 100%; box-shadow: none; }
+      .no-print { display: none !important; }
+    }
   </style>
 </head>
 <body>
 
 <header>
-  <div>
-    <h1>رائد المستقبل</h1>
-    <small id="userRoleLabel">بوابة المعلمين وتحدي القراءة التفاعلي</small>
+  <div class="brand-wrap">
+    <img src="logo.png" alt="شعار رائد المستقبل" class="brand-logo" onerror="this.style.display='none'">
+    <div>
+      <h1>رائد المستقبل • Future Leader</h1>
+      <small id="userRoleLabel">بوابة المعلمين وتحدي القراءة التفاعلي</small>
+    </div>
   </div>
-  <button id="logoutBtn" class="btn btn-outline hidden" style="background:#fff;" onclick="logout()">تسجيل الخروج</button>
+  <div style="display:flex; gap:8px;">
+    <button id="backHomeBtn" class="btn btn-outline hidden" style="background:#fff;" onclick="backToTeacherHome()">الرئيسية</button>
+    <button id="logoutBtn" class="btn btn-outline hidden" style="background:#fff;" onclick="logout()">تسجيل الخروج</button>
+  </div>
 </header>
 
 <div class="container">
 
   <!-- 1. شاشة تسجيل الدخول بالكود -->
-  <div id="loginView" class="card" style="max-width: 480px; margin: 40px auto;">
+  <div id="loginView" class="card" style="max-width: 490px; margin: 36px auto; text-align:center;">
+    <img src="logo.png" alt="رائد المستقبل" style="width:90px; height:90px; object-fit:contain; margin-bottom:8px;" onerror="this.style.display='none'">
     <h2 style="margin-top:0;">تسجيل الدخول بالكود</h2>
     <p style="color:var(--muted);">أدخل كود المعلم الخاص بتخصصك، أو كود الطالب للدخول إلى تحدي القراءة.</p>
-    <label>كود الدخول</label>
-    <input type="text" id="accessCode" placeholder="مثال: READ-101 أو STU-01" />
+    <div style="text-align:right;">
+      <label>كود الدخول</label>
+      <input type="text" id="accessCode" placeholder="مثال: READ-101 أو STU-01" />
+    </div>
     <button class="btn" style="width:100%;" onclick="handleLogin()">دخول إلى المنصة</button>
-    <div style="margin-top:16px; font-size:0.9rem; color:var(--muted); background:#f1f5f9; padding:12px; border-radius:10px;">
+    <div style="margin-top:16px; text-align:right; font-size:0.9rem; color:var(--muted); background:#f1f5f9; padding:12px; border-radius:10px;">
       <strong>أكواد تجريبية جاهزة:</strong><br>
       • معلم القراءة: <code>READ-101</code><br>
       • معلم المواهب: <code>TALENT-101</code><br>
@@ -102,15 +146,15 @@
   <!-- 2. لوحة المعلم الرئيسية (الأقسام الثلاثة) -->
   <div id="teacherHomeView" class="hidden">
     <div class="card">
-      <h2 style="margin-top:0;">مرحباً بك في بوابة المعلم</h2>
-      <p style="color:var(--muted);">اختر القسم المخصص لك لبدء الشرح والتفاعل مع الطلاب.</p>
+      <h2 style="margin-top:0;">مرحباً بك في بوابة المعلم — رائد المستقبل</h2>
+      <p style="color:var(--muted);">اختر القسم المخصص لك لبدء الشرح والتأهيل والتفاعل مع الطلاب.</p>
       <div class="grid-3">
         <div class="section-card" onclick="openReadingSection('teacher')">
-          <span class="badge">متاح الآن</span>
+          <span class="badge">متاح بالكامل</span>
           <h3>1. قسم القراءة (الوجبة الرابعة)</h3>
-          <p>مكتبة القصص التفاعلية (HTML + PDF)، المستويات الثلاثة، وأدوات غرس حب القراءة.</p>
+          <p>مكتبة القصص التفاعلية (HTML + PDF)، البرنامج التدريبي للمعلم + الشهادة، وتحدي القراءة (3 جوازات سفر).</p>
         </div>
-        <div class="section-card" onclick="alert('سيتم تفعيل قسم المواهب والمهارات في المرحلة الثانية مباشرة بعد القراءة.')">
+        <div class="section-card" onclick="alert('سيتم تفعيل قسم المواهب والمهارات في المرحلة الثانية مباشرة بعد استكمال القراءة.')">
           <span class="badge">المرحلة 2</span>
           <h3>2. قسم المواهب والمهارات</h3>
           <p>الرسم، الإلقاء، الخط، المسرح، الإسعافات الأولية، العرض، والثقة بالنفس.</p>
@@ -128,7 +172,8 @@
   <div id="readingView" class="hidden">
     <div class="tabs">
       <button class="tab active" id="tabLibrary" onclick="switchReadingTab('library')">مكتبة القصص التفاعلية</button>
-      <button class="tab" id="tabTraining" onclick="switchReadingTab('training')">البرنامج التدريبي للمعلم</button>
+      <button class="tab" id="tabPassport" onclick="switchReadingTab('passport')">جوازات سفر تحدي القراءة</button>
+      <button class="tab" id="tabTraining" onclick="switchReadingTab('training')">تأهيل المعلم + الشهادة</button>
       <button class="tab" id="tabGenerator" onclick="switchReadingTab('generator')">مولّد برومبت القصص</button>
     </div>
 
@@ -136,14 +181,14 @@
     <div id="libraryPane">
       <div class="card">
         <h3 style="margin-top:0;">تصفية القصص حسب المستوى والمجال</h3>
-        <div class="grid-3">
+        <div class="grid-2">
           <div>
             <label>المستوى</label>
             <select id="filterLevel" onchange="renderStoriesList()">
               <option value="all">جميع المستويات</option>
-              <option value="1">المستوى الأول (تأسيسي)</option>
-              <option value="2">المستوى الثاني (متوسط)</option>
-              <option value="3">المستوى الثالث (متقدم)</option>
+              <option value="1">المستوى الأول (الجواز الأولي / المبتدئ)</option>
+              <option value="2">المستوى الثاني (الجواز المتوسط)</option>
+              <option value="3">المستوى الثالث (الجواز المتقدم)</option>
             </select>
           </div>
           <div>
@@ -181,32 +226,196 @@
         <p id="quizFeedback" style="font-weight:700;"></p>
 
         <div style="background:#fffbeb; border:1.5px solid #f59e0b; padding:16px; border-radius:10px; margin-top:16px;">
-          <strong>نشاط «الوجبة الرابعة» وتحدي القراءة:</strong>
+          <strong>نشاط «الوجبة الرابعة» وتدريب العرض والتلخيص:</strong>
           <p id="readerChallenge" style="margin:6px 0 0;"></p>
         </div>
       </div>
     </div>
 
-    <!-- ب) البرنامج التدريبي للمعلم -->
-    <div id="trainingPane" class="card hidden">
-      <h3 style="margin-top:0;">البرنامج التدريبي للمعلم: كيف نغرس حب القراءة؟</h3>
-      <p style="color:var(--muted);">هذا القسم مخصص لعرض خطوات برنامجك التدريبي للمعلمين حول توظيف القصة كـ «وجبة رابعة» وإدارة النقاش التفاعلي داخل الحصة. أرسل لي محاور البرنامج لنضعها هنا كاملة.</p>
+    <!-- ب) نظام جوازات سفر تحدي القراءة (3 مستويات) -->
+    <div id="passportPane" class="card hidden">
+      <h3 style="margin-top:0;">نظام جوازات سفر تحدي القراءة — رائد المستقبل</h3>
+      <p style="color:var(--muted);">يتدرج الطالب عبر 3 جوازات سفر تطبيقية تجمع بين القراءة على المنصة والتلخيص والعرض بثقة وباللغة العربية الفصحى أمام زملائه:</p>
+
+      <div class="grid-3">
+        <div class="unit-box">
+          <span class="badge">الجواز الأول</span>
+          <h4>الجواز الأولي (المبتدئ) — 10 قصص</h4>
+          <ul>
+            <li>قراءة 10 قصص مصورة ومبسطة على المنصة.</li>
+            <li>اجتياز سؤال الفهم التفاعلي لكل قصة.</li>
+            <li>تلخيص شفهي قصير وعرضه أمام المجموعة لبناء الجرأة.</li>
+          </ul>
+        </div>
+        <div class="unit-box">
+          <span class="badge">الجواز الثاني</span>
+          <h4>الجواز المتوسط — 15 قصة</h4>
+          <ul>
+            <li>قراءة 15 قصة متنوعة (علمية، ثقافية، تاريخية، أدبية).</li>
+            <li>ربط القصة بخلق أو مبدأ من مبادئ رائد المستقبل.</li>
+            <li>تقديم عرض منظم في 3 دقائق بلغة عربية فصحى مبسطة.</li>
+          </ul>
+        </div>
+        <div class="unit-box">
+          <span class="badge">الجواز الثالث</span>
+          <h4>الجواز المتقدم — 20 قصة</h4>
+          <ul>
+            <li>قراءة 20 قصة متقدمة وتلخيص أفكارها الرئيسية.</li>
+            <li>إعداد عرض تقديمي (Presentation) مدعوم بشرائح مختصرة.</li>
+            <li>التأهل للتصفيات النهائية لتحدي القراءة بين الطلاب.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="unit-box" style="background:#f0fdfa; border-color:#99f6e4;">
+        <h4>بطاقة معايير تحكيم الطالب في العرض والتحدي (للمعلم):</h4>
+        <div class="grid-2">
+          <div>1. <strong>استيعاب المحتوى والتلخيص:</strong> وضوح الفكرة وتسلسل الأحداث.</div>
+          <div>2. <strong>اللغة العربية الفصحى:</strong> سلامة النطق ووضوح الجمل.</div>
+          <div>3. <strong>الثقة بالنفس ولغة الجسد:</strong> الوقفة المتزنة، نبرة الصوت، والالتفات للجمهور.</div>
+          <div>4. <strong>القيمة والأثر:</strong> استخراج الخلق أو المبدأ المستفاد من القصة.</div>
+        </div>
+      </div>
     </div>
 
-    <!-- ج) مولّد برومبت القصص -->
+    <!-- ج) البرنامج التدريبي للمعلم + الاختبار + الشهادة -->
+    <div id="trainingPane" class="hidden">
+      <div class="card">
+        <h2 style="margin-top:0;">البرنامج التدريبي لتأهيل معلم القراءة والعرض — رائد المستقبل</h2>
+        <p style="color:var(--muted);">ادرس الوحدات الأربع التالية بعناية، ثم أجب عن الاختبار التقييمي للحصول على شهادة الإتمام المعتمدة باسمك.</p>
+
+        <!-- الوحدة 1 -->
+        <div class="unit-box">
+          <h4>الوحدة الأولى: مبادئ وأخلاق «رائد المستقبل» ونظام الجلسات</h4>
+          <p><strong>1. الأخلاق الأربعة الأساسية:</strong></p>
+          <div class="pill-list">
+            <span class="pill">الصدق</span><span class="pill">الأمانة</span><span class="pill">الأدب</span><span class="pill">النظام</span>
+          </div>
+          <p><strong>2. الأخلاق العشرة الداعمة:</strong></p>
+          <div class="pill-list">
+            <span class="pill">الحب</span><span class="pill">التسامح</span><span class="pill">الرحمة</span><span class="pill">الإحساس بالآخر</span>
+            <span class="pill">البساطة</span><span class="pill">التعاون</span><span class="pill">الطموح</span><span class="pill">الإتقان</span><span class="pill">العدل</span>
+          </div>
+          <p><strong>3. المبادئ السبعة الأساسية والمبادئ السبعة التطويرية:</strong></p>
+          <div class="pill-list">
+            <span class="pill">النية لله</span><span class="pill">الحب</span><span class="pill">العلم</span><span class="pill">الإتقان</span>
+            <span class="pill">الصبر</span><span class="pill">التفكر والتأمل</span><span class="pill">الأدب</span>
+            <span class="pill">المبادرة</span><span class="pill">ابدأ والنهاية في ذهنك</span><span class="pill">ترتيب الأولويات</span>
+            <span class="pill">المنفعة المشتركة</span><span class="pill">الفهم المتبادل</span><span class="pill">التعاون والتكاتف</span><span class="pill">التطوير والتجديد المستمر</span>
+          </div>
+          <p><strong>آلية التطبيق:</strong> تقسيم الأطفال إلى مجموعات بقائد متغير بعد كل خلق أو مبدأ، ربط القراءة المنزلية بتقارير الاستفادة، وتخصيص 3 حصص للمناقشة وحصة عامة بين جميع الأطفال بالمكتبة مع تكريم الأكثر قراءة وأفضل كاتب.</p>
+        </div>
+
+        <!-- الوحدة 2 -->
+        <div class="unit-box">
+          <h4>الوحدة الثانية: كيف تغرس حب القراءة وتقرأ بصوت عالٍ؟ (القراءة من أجل الاستمتاع)</h4>
+          <ul>
+            <li><strong>اختيار القصة:</strong> ألا يتعدى وقتها 10 إلى 15 دقيقة، وأن تناسب مفرداتها عمر الطفل، وتحتوي على صور ورسومات تربط الكلام بالصورة، وأن يستمتع المعلم بالقصة أولاً لتنعكس متعته على الأطفال.</li>
+            <li><strong>التحضير والبدء:</strong> التدرب المسبق على النطق والوقت، قراءة العنوان واسم المؤلف بصوت واضح، وتحديد إشارة بدء لجذب الانتباه.</li>
+            <li><strong>أثناء القراءة بصوت عالٍ:</strong> تمثيل الأحداث بتعبيرات الوجه المتطابقة مع المشاعر، وعرض الصور (قبل/بعد النص أو أثناء السرد).</li>
+            <li><strong>قاعدتان ذهبيتان يجب تجنبهما:</strong> (1) لا تحفظ نص القصة كحكواتي جامد. (2) لا تتوقف أثناء السرد لشرح المفردات الغريبة حتى لا تقطع تفكير الطفل، بل اشرحها في وقت لاحق.</li>
+            <li><strong>إدارة الانتباه والشغف:</strong> استمر في القراءة بهدوء إذا وُجد تشتت وسينجذب الأطفال تلقائياً، واتركهم في حالة شغف دون قراءة أكثر من قصة في الجلسة الواحدة.</li>
+          </ul>
+        </div>
+
+        <!-- الوحدة 3 -->
+        <div class="unit-box">
+          <h4>الوحدة الثالثة: مهارات العرض والتقديم (Presentation) والثقة بالنفس باللغة العربية الفصحى</h4>
+          <ul>
+            <li><strong>تأهيل المعلم كقدوة:</strong> الوقفة المتزنة المفتوحة نحو الطلاب، تنويع نبرة الصوت والوقفات، توزيع النظر والالتفات الطبيعي على جميع المجموعات، وتوظيف اللغة العربية الفصحى السهلة الواضحة.</li>
+            <li><strong>تدريب الطالب على العرض في 3 دقائق:</strong> بعد قراءة القصة، يتدرب الطالب على تلخيصها في 3 محاور: (الفكرة الرئيسية، أهم موقف، والخلق أو المبدأ المستفاد).</li>
+            <li><strong>توظيف الذكاء الاصطناعي في بناء الشرائح:</strong> استخدام الذكاء الاصطناعي لتنظيم ملخص القصة في 3 إلى 4 شرائح بصرية مختصرة (عنوان، فكرة، صورة/رسالة، سؤال) بحيث تكون الشريحة وسيلة دعم لا نصاً يُقرأ حرفياً.</li>
+            <li><strong>بناء الثقة بالنفس:</strong> التدرج من العرض أمام المجموعة الصغيرة إلى العرض أمام الفصل، مع التشجيع الإيجابي وتصحيح اللغة بلطف دون إحراج.</li>
+          </ul>
+        </div>
+
+        <!-- الوحدة 4 -->
+        <div class="unit-box">
+          <h4>الوحدة الرابعة: إدارة برنامج «تحدي القراءة» (3 جوازات سفر)</h4>
+          <p>يشرف المعلم على انتقال الطالب من <strong>الجواز الأولي (10 قصص)</strong> إلى <strong>المتوسط (15 قصة)</strong> ثم <strong>المتقدم (20 قصة)</strong>، بحيث يجمع كل طالب بين اجتياز الاختبار الإلكتروني على المنصة وتقديم ملخصه وعرضه واقعياً أمام زملائه بالفصحى وثقة بالنفس.</p>
+        </div>
+      </div>
+
+      <!-- اختبار المعلم -->
+      <div class="card">
+        <h3 style="margin-top:0;">اختبار اجتياز البرنامج التدريبي وإصدار الشهادة</h3>
+        <div class="grid-2">
+          <div>
+            <label>اسم المعلم / المدرب الثلاثي (ليُكتب في الشهادة)</label>
+            <input type="text" id="teacherFullName" placeholder="اكتب اسمك الكامل هنا" />
+          </div>
+          <div>
+            <label>التخصص / الفرع</label>
+            <input type="text" id="teacherBranch" value="تأهيل معلمي القراءة والعرض التقديمي" />
+          </div>
+        </div>
+
+        <div class="quiz-item">
+          <p><strong>1. ما المدة المثالية المقترحة لقصة القراءة بصوت عالٍ للأطفال؟</strong></p>
+          <label><input type="radio" name="tq1" value="a"> من 45 إلى 60 دقيقة متواصلة</label>
+          <label><input type="radio" name="tq1" value="b"> من 10 إلى 15 دقيقة</label>
+          <label><input type="radio" name="tq1" value="c"> دقيقتان فقط</label>
+        </div>
+
+        <div class="quiz-item">
+          <p><strong>2. ماذا تفعل عند مصادفة مفردة غريبة أثناء القراءة بصوت عالٍ للأطفال؟</strong></p>
+          <label><input type="radio" name="tq2" value="a"> أتوقف فوراً وأشرحها بالتفصيل لمدة 10 دقائق</label>
+          <label><input type="radio" name="tq2" value="b"> لا أتوقف أثناء القراءة لأترك الطفل يفكر، وأشرحها في وقت لاحق</label>
+          <label><input type="radio" name="tq2" value="c"> أتجاوز الصفحة بالكامل</label>
+        </div>
+
+        <div class="quiz-item">
+          <p><strong>3. في مهارات العرض والتقديم (Presentation)، ما القاعدة الذهبية لاستخدام الشرائح؟</strong></p>
+          <label><input type="radio" name="tq3" value="a"> ملء الشريحة بنصوص طويلة وقراءتها حرفياً</label>
+          <label><input type="radio" name="tq3" value="b"> أن تكون الشريحة دعماً بصرياً مختصراً، والبطل الحقيقي هو المتحدث وثقته</label>
+          <label><input type="radio" name="tq3" value="c"> تجاهل النظر إلى الجمهور والتركيز على الشاشة فقط</label>
+        </div>
+
+        <div class="quiz-item">
+          <p><strong>4. كم عدد القصص المطلوبة في «الجواز الأولي (المبتدئ)» ضمن تحدي القراءة؟</strong></p>
+          <label><input type="radio" name="tq4" value="a"> 10 قصص</label>
+          <label><input type="radio" name="tq4" value="b"> 50 قصة</label>
+          <label><input type="radio" name="tq4" value="c"> قصة واحدة فقط</label>
+        </div>
+
+        <button class="btn" onclick="evaluateTeacherExam()">اعتماد الإجابات وإصدار الشهادة</button>
+        <p id="examResultMsg" style="font-weight:700; margin-top:12px;"></p>
+
+        <!-- الشهادة المعتمدة -->
+        <div id="certificateBox" class="certificate-frame hidden">
+          <img src="logo.png" alt="شعار رائد المستقبل" class="cert-logo" onerror="this.style.display='none'">
+          <div style="font-weight:700; color:var(--primary);">مبادرة رائد المستقبل • Future Leader</div>
+          <div class="cert-title">شهادة اجتياز وتأهيل</div>
+          <p style="margin:6px 0;">تشهد إدارة مبادرة <strong>رائد المستقبل</strong> بأن الأستاذ / الأستاذة:</p>
+          <div class="cert-name" id="certTeacherName">اسم المعلم</div>
+          <p style="max-width:650px; margin:10px auto;">
+            قد اجتاز بنجاح البرنامج التدريبي المتكامل في <strong>«أساسيات رائد المستقبل، وفن غرس حب القراءة، ومهارات العرض والتقديم باللغة العربية الفصحى، وإدارة تحدي القراءة»</strong>.
+          </p>
+          <div style="display:flex; justify-content:space-around; margin-top:24px; flex-wrap:wrap; gap:12px; font-weight:700;">
+            <span>التاريخ: <span id="certDate"></span></span>
+            <span>اعتماد: إدارة مبادرة رائد المستقبل</span>
+          </div>
+          <div class="no-print" style="margin-top:20px;">
+            <button class="btn btn-accent" onclick="window.print()">طباعة / حفظ الشهادة كـ PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- د) مولّد برومبت القصص -->
     <div id="generatorPane" class="card hidden">
-      <h3 style="margin-top:0;">مولّد أمر إنشاء قصة جاهزة من ملفاتك (NotebookLM / Gemini)</h3>
+      <h3 style="margin-top:0;">مولّد أمر إنشاء قصة جاهزة لمنصة futureleader</h3>
       <div class="grid-3">
         <div>
           <label>عنوان أو فكرة القصة من خطتك</label>
-          <input type="text" id="genTopic" placeholder="مثال: رحلة قطرة ماء أو مكتبة الإسكندرية" />
+          <input type="text" id="genTopic" placeholder="مثال: الصدق والأمانة أو رحلة قطرة ماء" />
         </div>
         <div>
-          <label>المستوى</label>
+          <label>المستوى (الجواز)</label>
           <select id="genLevel">
-            <option value="1">المستوى الأول</option>
-            <option value="2">المستوى الثاني</option>
-            <option value="3">المستوى الثالث</option>
+            <option value="1">المستوى الأول (الجواز الأولي)</option>
+            <option value="2">المستوى الثاني (الجواز المتوسط)</option>
+            <option value="3">المستوى الثالث (الجواز المتقدم)</option>
           </select>
         </div>
         <div>
@@ -220,14 +429,13 @@
         </div>
       </div>
       <button class="btn" onclick="buildStoryPrompt()">توليد الأمر الجاهز</button>
-      <textarea id="generatedPromptOutput" rows="8" readonly style="margin-top:12px; background:#f8fafc;"></textarea>
+      <textarea id="generatedPromptOutput" rows="9" readonly style="margin-top:12px; background:#f8fafc;"></textarea>
     </div>
   </div>
 
 </div>
 
 <script>
-  // قاعدة بيانات قصص تجريبية (تُنقل لاحقاً إلى ملف stories.json لتتسع لـ 100 قصة لكل فرع)
   const STORIES = [
     {
       id: 1,
@@ -243,7 +451,7 @@
         "لأن السحب تخفيها دائماً"
       ],
       correctIndex: 1,
-      challenge: "ارسم في دفترك شكل السماء ليلاً ونهاراً، واكتب جملة واحدة تعلمتها اليوم."
+      challenge: "لخّص القصة في 3 جمل باللغة العربية الفصحى، وقدّمها أمام مجموعتك بثقة."
     },
     {
       id: 2,
@@ -259,31 +467,33 @@
         "نبات القمح"
       ],
       correctIndex: 0,
-      challenge: "تخيّل أنك كاتب في مصر القديمة، ما أول نصيحة ستكتبها على ورقة البردي لأطفال المستقبل؟"
+      challenge: "اعرض في دقيقتين أمام زملائك: كيف ساعدت الكتابة والقرءة في حفظ حضارة مصر القديمة؟"
     }
   ];
-
-  let currentRole = null;
 
   function handleLogin() {
     const code = document.getElementById('accessCode').value.trim().toUpperCase();
     if (!code) return alert("من فضلك أدخل كود الدخول.");
 
     if (code.startsWith("STU-")) {
-      currentRole = "student";
       document.getElementById('userRoleLabel').textContent = "بوابة الطالب • تحدي القراءة والوجبة الرابعة (" + code + ")";
       document.getElementById('loginView').classList.add('hidden');
       document.getElementById('logoutBtn').classList.remove('hidden');
       openReadingSection('student');
     } else if (code.startsWith("READ-") || code.startsWith("TALENT-") || code.startsWith("EDU-")) {
-      currentRole = "teacher";
       document.getElementById('userRoleLabel').textContent = "بوابة المعلم (" + code + ")";
       document.getElementById('loginView').classList.add('hidden');
       document.getElementById('logoutBtn').classList.remove('hidden');
+      document.getElementById('backHomeBtn').classList.remove('hidden');
       document.getElementById('teacherHomeView').classList.remove('hidden');
     } else {
       alert("الكود غير صحيح. جرّب READ-101 للمعلم أو STU-01 للطالب.");
     }
+  }
+
+  function backToTeacherHome() {
+    document.getElementById('readingView').classList.add('hidden');
+    document.getElementById('teacherHomeView').classList.remove('hidden');
   }
 
   function logout() {
@@ -301,7 +511,7 @@
   }
 
   function switchReadingTab(tab) {
-    ['library', 'training', 'generator'].forEach(t => {
+    ['library', 'passport', 'training', 'generator'].forEach(t => {
       document.getElementById(t + 'Pane').classList.toggle('hidden', t !== tab);
       document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('active', t === tab);
     });
@@ -373,16 +583,48 @@
     window.speechSynthesis.speak(utter);
   }
 
+  function evaluateTeacherExam() {
+    const name = document.getElementById('teacherFullName').value.trim();
+    if (!name) return alert("من فضلك اكتب اسم المعلم الثلاثي أولاً ليظهر في الشهادة.");
+
+    const q1 = document.querySelector('input[name="tq1"]:checked')?.value;
+    const q2 = document.querySelector('input[name="tq2"]:checked')?.value;
+    const q3 = document.querySelector('input[name="tq3"]:checked')?.value;
+    const q4 = document.querySelector('input[name="tq4"]:checked')?.value;
+
+    if (!q1 || !q2 || !q3 || !q4) return alert("من فضلك أجب عن جميع الأسئلة الأربعة أولاً.");
+
+    let score = 0;
+    if (q1 === 'b') score++;
+    if (q2 === 'b') score++;
+    if (q3 === 'b') score++;
+    if (q4 === 'a') score++;
+
+    const msg = document.getElementById('examResultMsg');
+    if (score >= 3) {
+      msg.style.color = "#166534";
+      msg.textContent = `مبارك! حصلت على ${score} من 4 وتم إصدار شهادتك المعتمدة بالأسفل.`;
+      document.getElementById('certTeacherName').textContent = name;
+      document.getElementById('certDate').textContent = new Date().toLocaleDateString('ar-EG');
+      document.getElementById('certificateBox').classList.remove('hidden');
+      document.getElementById('certificateBox').scrollIntoView({ behavior: 'smooth' });
+    } else {
+      msg.style.color = "#dc2626";
+      msg.textContent = `حصلت على ${score} من 4. راجع الوحدات التدريبية بالأعلى وحاول مرة أخرى لإصدار الشهادة.`;
+    }
+  }
+
   function buildStoryPrompt() {
     const topic = document.getElementById('genTopic').value || "موضوع القصة";
     const level = document.getElementById('genLevel').value;
     const cat = document.getElementById('genCategory').value;
 
-    const prompt = `بناءً على خطتي التعليمية المرفقة، اكتب قصة تربوية للأطفال في المرحلة الابتدائية حول: "${topic}".
+    const prompt = `بناءً على خطتي التعليمية المرفقة ومبادئ رائد المستقبل، اكتب قصة تربوية للأطفال في المرحلة الابتدائية حول: "${topic}".
 - المستوى: المستوى ${level}
 - المجال: ${cat}
+- المدة المناسبة للقراءة: 10 إلى 15 دقيقة.
 - الأسلوب: لغة عربية فصحى بسيطة ومشوقة تعزز حب القراءة كـ "وجبة رابعة يومية".
-- أخرج النتيجة بصيغة JSON مطابقة تماماً لهذا القالب لإضافتها مباشرة في منصة رائد المستقبل:
+- أخرج النتيجة بصيغة JSON مطابقة تماماً لهذا القالب لإضافتها مباشرة في منصة futureleader:
 {
   "title": "عنوان القصة",
   "level": "${level}",
@@ -391,7 +633,7 @@
   "question": "سؤال فهم قرائي مباشر",
   "options": ["اختيار 1", "اختيار 2", "اختيار 3"],
   "correctIndex": 0,
-  "challenge": "نشاط تطبيقي قصير للوجبة الرابعة"
+  "challenge": "نشاط تطبيقي لتلخيص القصة وعرضها بالفصحى أمام الزملاء"
 }`;
     document.getElementById('generatedPromptOutput').value = prompt;
   }
