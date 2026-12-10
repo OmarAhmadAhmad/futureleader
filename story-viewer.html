@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قصة تفاعلية | رائد المستقبل - Future Leader</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #f0fdfa;
+      --accent: #f59e0b;
+      --bg: #fefce8;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #fffbeb 0%, #f0fdfa 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .top-bar {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 0.98rem;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    .btn-accent { background: var(--accent); color: #0f172a; }
+    .wrap { max-width: 860px; margin: 24px auto; padding: 0 16px; }
+    .story-stage {
+      background: var(--card);
+      border: 2px solid #cbd5e1;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+    .story-head {
+      padding: 18px 24px;
+      background: #0f172a;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fde68a;
+      border: 1px solid var(--accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .scene-img-box {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      padding: 14px;
+    }
+    .scene-img-box img {
+      max-width: 100%;
+      max-height: 360px;
+      border-radius: 14px;
+      object-fit: cover;
+    }
+    .scene-body {
+      padding: 24px;
+      font-size: 1.22rem;
+      line-height: 2;
+      min-height: 190px;
+    }
+    .stage-controls {
+      padding: 16px 24px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .activity-card {
+      margin-top: 20px;
+      background: #fff;
+      border: 2px solid var(--accent);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: right;
+      padding: 11px 14px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .opt-btn.ok { background: #dcfce7; border-color: #16a34a; color: #166534; font-weight: 700; }
+    .opt-btn.no { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+  </style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div style="display:flex; align-items:center; gap:10px;">
+    <img src="logo.png" alt="رائد المستقبل" style="width:42px;height:42px;border-radius:50%;background:#fff;padding:2px;object-fit:contain;" onerror="this.style.display='none'">
+    <strong>رائد المستقبل • القارئ التفاعلي للقصص</strong>
+  </div>
+  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+    <a href="index.html" class="btn btn-accent">العودة للمنصة الرئيسية</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;" id="storySwitcher"></div>
+
+  <div class="story-stage">
+    <div class="story-head">
+      <div>
+        <span class="tag" id="storyBadge">الجواز الأولي</span>
+        <h2 id="storyMainTitle" style="margin:6px 0 0; font-size:1.35rem;"></h2>
+      </div>
+      <span id="pageCounter" style="font-weight:700;">صفحة 1 من 3</span>
+    </div>
+
+    <div class="scene-img-box" id="sceneImgWrap">
+      <img id="sceneImg" src="" alt="مشهد القصة" onerror="this.parentElement.style.display='none'">
+    </div>
+
+    <div class="scene-body" id="sceneText"></div>
+
+    <div class="stage-controls">
+      <button class="btn btn-outline" id="prevSceneBtn" onclick="moveScene(-1)">الصفحة السابقة</button>
+      <button class="btn btn-outline" onclick="readAloud()">استماع بصوت عالٍ</button>
+      <button class="btn" id="nextSceneBtn" onclick="moveScene(1)">الصفحة التالية</button>
+    </div>
+  </div>
+
+  <div class="activity-card">
+    <h3 style="margin-top:0; color:var(--primary-dark);">تفاعل القصة والوجبة الرابعة</h3>
+    <p id="qText" style="font-weight:700; margin-bottom:10px;"></p>
+    <div id="qOptions"></div>
+    <p id="qResult" style="font-weight:700; margin-top:8px;"></p>
+
+    <div style="background:#fffbeb; border-right:4px solid var(--accent); padding:14px; border-radius:10px; margin-top:14px;">
+      <strong>تحدي العرض واللغة العربية الفصحى:</strong>
+      <p id="challengeText" style="margin:6px 0 0;"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORIES_LIST = [
+    {
+      id: 1,
+      title: "سر سلطان النور: مرآة الصدق",
+      passport: "الجواز الأولي • إيمانية وأخلاقية",
+      scenes: [
+        {
+          image: "images/story1-p1.jpg",
+          text: "في أمسية دافئة من أمسيات مبادرة «رائد المستقبل»، جلس الأب مع ابنه الصغير «رائد» في غرفته المليئة بالكتب والعبارات الملهمة. كان رائد يحمل مصباحاً صغيراً ومرآة صافية، وسأل والده: لماذا كان الناس يحبون نبينا محمداً ﷺ ويلقبونه بالصادق الأمين؟"
+        },
+        {
+          image: "images/story1-p2.jpg",
+          text: "ابتسم الأب وقال: لأن الصدق نور في القلب كالمرآة الصافية تعكس الحق والخير، ويجعل اللسان يقف دائماً وراء القلب الطاهر. ثم حكى له قصة الرجل الصادق الذي عاد في موعده ليحفظ عهده ولا يقول الناس إن أهل الصدق قد ماتوا."
+        },
+        {
+          image: "images/story1-p3.jpg",
+          text: "قال الأب لرائد: الصدق يا بني يرفع قدرك ويجعلك قائداً واثقاً يطبق قاعدتنا: (المعلومة + التطبيق = نفع المجتمع)."
+        }
+      ],
+      question: "لماذا عاد الرجل في الموعد المحدد في القصة؟",
+      options: [
+        "ليحفظ عهده ولا يقول الناس إن أهل الصدق قد ماتوا",
+        "لأنه نسي طريقه السابق",
+        "لأنه أراد تأجيل الأمر"
+      ],
+      correct: 0,
+      challenge: "قف بثبات، عرّف بنفسك بفصحى واضحة، ولخّص أثر الصدق في 3 جمل أمام زملائك."
+    },
+    {
+      id: 2,
+      title: "حكاية ورق البردي في مصر القديمة",
+      passport: "الجواز المتوسط • تاريخية",
+      scenes: [
+        {
+          image: "images/story2-p1.jpg",
+          text: "على ضفاف نهر النيل، ابتكر المصريون القدماء وسيلة ذكية لحفظ علومهم وأخبارهم وقصصهم للأجيال القادمة."
+        },
+        {
+          image: "images/story2-p2.jpg",
+          text: "استخدموا سيقان نبات البردي، فشقّوها إلى شرائح رفيعة وضغطوها حتى أصبحت أوراقاً متينة صمدت آلاف السنين."
+        },
+        {
+          image: "images/story2-p3.jpg",
+          text: "وبفضل الكتابة والقراءة حفظ الأجداد معرفتهم، وأصبح بإمكاننا اليوم قراءة تراثهم والتعلم منه."
+        }
+      ],
+      question: "من أي نبات صنع المصريون القدماء ورق الكتابة؟",
+      options: [
+        "نبات البردي",
+        "نبات القطن",
+        "نبات الذرة"
+      ],
+      correct: 0,
+      challenge: "قدّم عرضاً في دقيقتين بلغة عربية فصحى مبسطة عن أهمية تدوين المعرفة والقراءة."
+    }
+  ];
+
+  let currentStoryIdx = 0;
+  let currentSceneIdx = 0;
+
+  function initSwitcher() {
+    const sw = document.getElementById('storySwitcher');
+    sw.innerHTML = "";
+    STORIES_LIST.forEach((st, idx) => {
+      const b = document.createElement('button');
+      b.className = "btn btn-sm " + (idx === currentStoryIdx ? "" : "btn-outline");
+      b.textContent = `قصة ${st.id}: ${st.title}`;
+      b.onclick = () => loadStory(idx);
+      sw.appendChild(b);
+    });
+  }
+
+  function loadStory(idx) {
+    currentStoryIdx = idx;
+    currentSceneIdx = 0;
+    initSwitcher();
+    renderScene();
+    renderActivity();
+  }
+
+  function renderScene() {
+    const st = STORIES_LIST[currentStoryIdx];
+    const sc = st.scenes[currentSceneIdx];
+
+    document.getElementById('storyBadge').textContent = st.passport;
+    document.getElementById('storyMainTitle').textContent = st.title;
+    document.getElementById('pageCounter').textContent = `صفحة ${currentSceneIdx + 1} من ${st.scenes.length}`;
+    document.getElementById('sceneText').textContent = sc.text;
+
+    const wrap = document.getElementById('sceneImgWrap');
+    const img = document.getElementById('sceneImg');
+    if (sc.image) {
+      wrap.style.display = "block";
+      img.src = sc.image;
+    } else {
+      wrap.style.display = "none";
+    }
+
+    document.getElementById('prevSceneBtn').disabled = currentSceneIdx === 0;
+    document.getElementById('nextSceneBtn').disabled = currentSceneIdx === st.scenes.length - 1;
+  }
+
+  function moveScene(delta) {
+    const st = STORIES_LIST[currentStoryIdx];
+    const next = currentSceneIdx + delta;
+    if (next >= 0 && next < st.scenes.length) {
+      currentSceneIdx = next;
+      renderScene();
+    }
+  }
+
+  function renderActivity() {
+    const st = STORIES_LIST[currentStoryIdx];
+    document.getElementById('qText').textContent = st.question;
+    document.getElementById('challengeText').textContent = st.challenge;
+    document.getElementById('qResult').textContent = "";
+
+    const opts = document.getElementById('qOptions');
+    opts.innerHTML = "";
+    st.options.forEach((op, i) => {
+      const btn = document.createElement('button');
+      btn.className = "opt-btn";
+      btn.textContent = op;
+      btn.onclick = () => {
+        if (i === st.correct) {
+          btn.classList.add("ok");
+          document.getElementById('qResult').style.color = "#166534";
+          document.getElementById('qResult').textContent = "أحسنت! إجابة صحيحة.";
+        } else {
+          btn.classList.add("no");
+          document.getElementById('qResult').style.color = "#dc2626";
+          document.getElementById('qResult').textContent = "جرّب مرة أخرى بعد قراءة المشهد.";
+        }
+      };
+      opts.appendChild(btn);
+    });
+  }
+
+  function readAloud() {
+    if (!('speechSynthesis' in window)) return alert("المتصفح لا يدعم القراءة الصوتية.");
+    window.speechSynthesis.cancel();
+    const txt = STORIES_LIST[currentStoryIdx].scenes[currentSceneIdx].text;
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = 'ar-SA';
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const paramId = parseInt(params.get('id'), 10);
+  const foundIdx = STORIES_LIST.findIndex(s => s.id === paramId);
+  loadStory(foundIdx >= 0 ? foundIdx : 0);
+</script>
+
+</body>
+</html>
