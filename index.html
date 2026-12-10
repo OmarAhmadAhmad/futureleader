@@ -31,7 +31,7 @@
       padding: 3px; object-fit: contain; border: 2px solid var(--accent);
     }
     header h1 { margin: 0; font-size: 1.3rem; }
-    .container { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+    .container { max-width: 1120px; margin: 24px auto; padding: 0 16px; }
     .card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 24px; margin-bottom: 20px;
@@ -63,7 +63,7 @@
     .tab { padding: 9px 16px; border-radius: 10px; border: 1.5px solid var(--border); background: #fff; cursor: pointer; font-weight: 700; }
     .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* تصميم الكتاب / الدورة التفاعلية */
+    /* الكتاب التفاعلي */
     .book-shell {
       border: 2px solid #cbd5e1; border-radius: 16px; background: #fff;
       overflow: hidden; box-shadow: 0 6px 20px rgba(15,23,42,0.05);
@@ -74,7 +74,7 @@
     }
     .progress-track { height: 8px; background: #e2e8f0; width: 100%; }
     .progress-fill { height: 100%; background: var(--accent); transition: width 0.3s ease; }
-    .book-page { padding: 26px; min-height: 280px; }
+    .book-page { padding: 26px; min-height: 260px; }
     .book-callout {
       background: var(--primary-light); border-right: 4px solid var(--primary);
       padding: 14px 18px; border-radius: 10px; margin-top: 16px;
@@ -83,17 +83,34 @@
       background: #f8fafc; border-top: 1px solid var(--border); padding: 14px 20px;
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
+
+    /* عارض البريزنتيشن (Slides) */
+    .slide-stage {
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%);
+      color: #fff; border-radius: 16px; padding: 36px 28px; min-height: 300px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 3px solid var(--accent);
+    }
+    .slide-tag {
+      background: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid var(--accent);
+      display: inline-block; padding: 4px 12px; border-radius: 999px; font-weight: 700; font-size: 0.85rem;
+    }
+    .slide-title { font-size: 1.75rem; font-weight: 800; margin: 12px 0; }
+    .slide-bullets { font-size: 1.12rem; line-height: 1.9; }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      border-top: 1px solid rgba(255,255,255,0.2); padding-top: 12px; font-size: 0.9rem; color: #cbd5e1;
+    }
+
     .pill-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
     .pill { background: #f1f5f9; padding: 5px 12px; border-radius: 999px; font-size: 0.9rem; font-weight: 700; }
     .quiz-item { background: #f8fafc; padding: 14px; border-radius: 10px; margin-bottom: 12px; border: 1px solid var(--border); }
     .quiz-item label { display: block; padding: 6px 0; cursor: pointer; }
 
-    /* جدول إدارة الأكواد للتيم ليدر */
     table { width: 100%; border-collapse: collapse; margin-top: 10px; }
     th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: right; font-size: 0.95rem; }
     th { background: #f1f5f9; font-weight: 800; }
 
-    /* الشهادة */
     .certificate-frame {
       border: 8px double var(--primary); outline: 3px solid var(--accent);
       border-radius: 16px; padding: 32px 24px; text-align: center;
@@ -107,8 +124,8 @@
     }
     @media print {
       body * { visibility: hidden; }
-      #certificateBox, #certificateBox * { visibility: visible; }
-      #certificateBox { position: fixed; inset: 0; margin: 0; width: 100%; }
+      .printing-cert, .printing-cert * { visibility: visible; }
+      .printing-cert { position: fixed; inset: 0; margin: 0; width: 100%; }
       .no-print { display: none !important; }
     }
   </style>
@@ -128,7 +145,7 @@
 
 <div class="container">
 
-  <!-- شاشة الدخول بالكود -->
+  <!-- تسجيل الدخول -->
   <div id="loginView" class="card" style="max-width: 500px; margin: 36px auto; text-align:center;">
     <img src="logo.png" alt="رائد المستقبل" style="width:88px; height:88px; object-fit:contain; margin-bottom:8px;" onerror="this.style.display='none'">
     <h2 style="margin-top:0;">تسجيل الدخول بالكود</h2>
@@ -140,10 +157,10 @@
     <button class="btn" style="width:100%;" onclick="handleLogin()">دخول إلى المنصة</button>
     <div style="margin-top:16px; text-align:right; font-size:0.88rem; color:var(--muted); background:#f1f5f9; padding:12px; border-radius:10px;">
       <strong>أكواد تجريبية:</strong><br>
-      • التيم ليدر (إدارة شاملة + أكواد + إنشاء القصص): <code>LEAD-01</code><br>
+      • التيم ليدر: <code>LEAD-01</code><br>
       • معلم 1 (أحمد محمود): <code>TCH-AHMED</code><br>
       • معلم 2 (سارة علي): <code>TCH-SARA</code><br>
-      • طالب (كتاب القراءة والتحدي): <code>STU-01</code>
+      • طالب: <code>STU-01</code>
     </div>
   </div>
 
@@ -154,7 +171,7 @@
         <span class="badge">صلاحية التيم ليدر</span>
         <h2 style="margin:6px 0 0;">لوحة تحكم التيم ليدر — إدارة الأكواد والمحتوى</h2>
       </div>
-      <button class="btn btn-outline" onclick="openInteractiveCourseBook()">فتح الكتاب التفاعلي للمعلم والاختبار</button>
+      <button class="btn btn-outline" onclick="openTeacherWorkspace()">فتح مساحة المعلم (الكورسات + البريزنتيشن)</button>
     </div>
 
     <h3 style="margin-top:22px;">1. إدارة أكواد المعلمين والطلاب (تشغيل / إيقاف)</h3>
@@ -192,120 +209,184 @@
       </table>
     </div>
 
-    <h3 style="margin-top:26px;">2. ركن التيم ليدر: مولّد برومبت القصص</h3>
+    <h3 style="margin-top:26px;">2. ركن التيم ليدر: مولّد برومبت (قصة / بريزنتيشن)</h3>
     <div class="grid-3">
       <div>
-        <label>موضوع القصة</label>
-        <input type="text" id="genTopic" placeholder="مثال: الأمانة أو رحلة قطرة ماء" />
+        <label>الموضوع أو القصة</label>
+        <input type="text" id="genTopic" placeholder="مثال: الصدق أو رحلة قطرة ماء" />
       </div>
       <div>
-        <label>الجواز / المستوى</label>
-        <select id="genLevel">
-          <option value="1">الجواز الأولي (10 قصص)</option>
-          <option value="2">الجواز المتوسط (15 قصة)</option>
-          <option value="3">الجواز المتقدم (20 قصة)</option>
+        <label>نوع المخرج</label>
+        <select id="genType">
+          <option value="story">قصة تفاعلية وتحدي عرض</option>
+          <option value="slides">عرض تقديمي (Presentation / شرائح)</option>
         </select>
       </div>
       <div>
-        <label>المجال</label>
-        <select id="genCategory">
-          <option value="علمية">علمية</option>
-          <option value="ثقافية">ثقافية</option>
-          <option value="تاريخية">تاريخية</option>
-          <option value="أدبية">أدبية</option>
-        </select>
+        <label>المستوى / المجال</label>
+        <input type="text" id="genMeta" placeholder="مثال: الجواز الأولي • علمية" />
       </div>
     </div>
-    <button class="btn" onclick="buildStoryPrompt()">توليد الأمر الجاهز</button>
+    <button class="btn" onclick="buildLeaderPrompt()">توليد الأمر الجاهز</button>
     <textarea id="generatedPromptOutput" rows="7" readonly style="margin-top:10px; background:#f8fafc;"></textarea>
   </div>
 
-  <!-- مساحة المعلم: الكتاب التفاعلي + الاختبار + الشهادة -->
-  <div id="teacherCoursePane" class="hidden">
+  <!-- مساحة المعلم المتكاملة -->
+  <div id="teacherWorkspacePane" class="hidden">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <div>
-          <span class="badge">دورة تفاعلية بنظام الكتاب</span>
-          <h2 style="margin:6px 0 0;">كتاب تأهيل معلم القراءة والعرض التقديمي</h2>
+          <span class="badge">بوابة المعلم التفاعلية</span>
+          <h2 style="margin:6px 0 0;">مساحة تأهيل المعلم والعروض التقديمية</h2>
           <small style="color:var(--muted);" id="activeTeacherInfo"></small>
         </div>
-        <button class="btn btn-outline" onclick="openStudentBookForPreview()">معاينة كتاب القراءة والتحدي</button>
+        <button class="btn btn-outline" onclick="openStudentReadingBook(true)">معاينة كتاب الطالب</button>
       </div>
 
-      <!-- الكتاب التفاعلي متعدد الصفحات -->
-      <div class="book-shell" style="margin-top:18px;">
-        <div class="book-topbar">
-          <strong id="bookPageTitle">الفصل 1</strong>
-          <span id="bookPageIndicator">صفحة 1 من 4</span>
+      <div class="tabs" style="margin-top:16px;">
+        <button class="tab active" id="tabReadingCourse" onclick="switchTeacherTab('readingCourse')">1. كورس القراءة والتحدي + الشهادة</button>
+        <button class="tab" id="tabPresentationCourse" onclick="switchTeacherTab('presentationCourse')">2. كورس العرض والتقديم (Presentation) + الشهادة</button>
+        <button class="tab" id="tabSlidesViewer" onclick="switchTeacherTab('slidesViewer')">3. عارض البريزنتيشن التفاعلي (Slides)</button>
+      </div>
+
+      <!-- 1. كورس القراءة والتحدي -->
+      <div id="readingCoursePane">
+        <div class="book-shell">
+          <div class="book-topbar">
+            <strong id="rcPageTitle">الفصل 1</strong>
+            <span id="rcPageIndicator">صفحة 1 من 3</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="rcProgressFill" style="width:33%;"></div>
+          </div>
+          <div class="book-page" id="rcPageContent"></div>
+          <div class="book-nav">
+            <button class="btn btn-outline" id="rcPrevBtn" onclick="changeRcPage(-1)">السابق</button>
+            <button class="btn" id="rcNextBtn" onclick="changeRcPage(1)">التالي</button>
+          </div>
         </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="bookProgressFill" style="width:25%;"></div>
+
+        <div class="card" style="margin-top:18px;">
+          <h3 style="margin-top:0;">اختبار كورس القراءة وتحدي الجوازات</h3>
+          <div class="quiz-item">
+            <p><strong>1. ما المدة المناسبة لقصة القراءة بصوت عالٍ للأطفال؟</strong></p>
+            <label><input type="radio" name="rq1" value="a"> من 10 إلى 15 دقيقة</label>
+            <label><input type="radio" name="rq1" value="b"> ساعة كاملة</label>
+          </div>
+          <div class="quiz-item">
+            <p><strong>2. ماذا تفعل عند مرور كلمة جديدة أثناء القراءة بصوت عالٍ؟</strong></p>
+            <label><input type="radio" name="rq2" value="a"> أقطع القصة فوراً لشرحها</label>
+            <label><input type="radio" name="rq2" value="b"> أترك الطفل يفكر وأواصل القراءة، ثم أناقشها في وقت لاحق</label>
+          </div>
+          <div class="quiz-item">
+            <p><strong>3. ما عدد قصص الجواز الأولي والمتوسط والمتقدم في تحدي القراءة؟</strong></p>
+            <label><input type="radio" name="rq3" value="a"> 10 قصص للأولي، 15 للمتوسط، 20 للمتقدم</label>
+            <label><input type="radio" name="rq3" value="b"> 5 قصص فقط</label>
+          </div>
+          <button class="btn" onclick="issueCert('reading')">اعتماد اختبار القراءة وإصدار الشهادة</button>
+          <p id="rcExamMsg" style="font-weight:700; margin-top:10px;"></p>
+
+          <div id="certReadingBox" class="certificate-frame hidden">
+            <img src="logo.png" alt="شعار رائد المستقبل" class="cert-logo" onerror="this.style.display='none'">
+            <div style="font-weight:700; color:var(--primary);">مبادرة رائد المستقبل • Future Leader</div>
+            <div class="cert-title">شهادة إتمام — غرس حب القراءة وتحدي الجوازات</div>
+            <p>تشهد إدارة <strong>رائد المستقبل</strong> بأن:</p>
+            <div class="cert-name" id="certReadingName"></div>
+            <p style="max-width:650px; margin:10px auto;">قد أتم بنجاح برنامج مبادئ رائد المستقبل وفن غرس حب القراءة وإدارة جوازات سفر تحدي القراءة.</p>
+            <div style="display:flex; justify-content:space-around; margin-top:20px; font-weight:700;">
+              <span>التاريخ: <span id="certReadingDate"></span></span>
+              <span>كود الاعتماد: <span id="certReadingCode"></span></span>
+            </div>
+            <div class="no-print" style="margin-top:18px;">
+              <button class="btn btn-accent" onclick="printSpecificCert('certReadingBox')">طباعة / حفظ الشهادة كـ PDF</button>
+            </div>
+          </div>
         </div>
-        <div class="book-page" id="bookPageContent"></div>
-        <div class="book-nav">
-          <button class="btn btn-outline" id="prevPageBtn" onclick="changeBookPage(-1)">الصفحة السابقة</button>
-          <button class="btn" id="nextPageBtn" onclick="changeBookPage(1)">الصفحة التالية</button>
+      </div>
+
+      <!-- 2. كورس العرض والتقديم (Presentation) المستقل -->
+      <div id="presentationCoursePane" class="hidden">
+        <div class="book-shell">
+          <div class="book-topbar">
+            <strong id="pcPageTitle">الوحدة 1</strong>
+            <span id="pcPageIndicator">صفحة 1 من 4</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="pcProgressFill" style="width:25%;"></div>
+          </div>
+          <div class="book-page" id="pcPageContent"></div>
+          <div class="book-nav">
+            <button class="btn btn-outline" id="pcPrevBtn" onclick="changePcPage(-1)">السابق</button>
+            <button class="btn" id="pcNextBtn" onclick="changePcPage(1)">التالي</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px;">
+          <h3 style="margin-top:0;">اختبار كورس العرض والتقديم (Presentation) والثقة بالنفس</h3>
+          <div class="quiz-item">
+            <p><strong>1. ما عناصر الحضور القوي للمعلم والطالب أثناء العرض والتقديم؟</strong></p>
+            <label><input type="radio" name="pq1" value="a"> الوقفة المتزنة، تنويع نبرة الصوت، والالتفات وتوجيه الكلام للجمهور</label>
+            <label><input type="radio" name="pq1" value="b"> خفض الصوت والاختباء خلف الورقة دون نظر للطلاب</label>
+          </div>
+          <div class="quiz-item">
+            <p><strong>2. كيف نستخدم الذكاء الاصطناعي في بناء العروض التقديمية (Presentation) للطلاب؟</strong></p>
+            <label><input type="radio" name="pq2" value="a"> لتنظيم نقاط مختصرة واضحة في شرائح بصرية تدعم المتحدث، لا ليقرأ نصوصاً طويلة حرفياً</label>
+            <label><input type="radio" name="pq2" value="b"> لكتابة مقال من 10 صفحات داخل شريحة واحدة</label>
+          </div>
+          <div class="quiz-item">
+            <p><strong>3. كيف ننمي استخدام اللغة العربية الفصحى أثناء عرض القصة؟</strong></p>
+            <label><input type="radio" name="pq3" value="a"> بتدريب الطالب على جمل فصحى مبسطة للتلخيص والعرض مع تشجيع وتصحيح لطيف دون إحراج</label>
+            <label><input type="radio" name="pq3" value="b"> بإحراج الطالب وتوقيفه أمام زملائه عند كل خطأ</label>
+          </div>
+          <button class="btn" onclick="issueCert('presentation')">اعتماد اختبار العرض والتقديم وإصدار الشهادة</button>
+          <p id="pcExamMsg" style="font-weight:700; margin-top:10px;"></p>
+
+          <div id="certPresBox" class="certificate-frame hidden">
+            <img src="logo.png" alt="شعار رائد المستقبل" class="cert-logo" onerror="this.style.display='none'">
+            <div style="font-weight:700; color:var(--primary);">مبادرة رائد المستقبل • Future Leader</div>
+            <div class="cert-title">شهادة إتمام — مهارات العرض والتقديم (Presentation) والثقة بالفصحى</div>
+            <p>تشهد إدارة <strong>رائد المستقبل</strong> بأن:</p>
+            <div class="cert-name" id="certPresName"></div>
+            <p style="max-width:650px; margin:10px auto;">قد اجتاز بنجاح كورس مهارات العرض والتقديم بالذكاء الاصطناعي وبناء الثقة واللغة العربية الفصحى لتأهيل الطلاب في تحدي القراءة.</p>
+            <div style="display:flex; justify-content:space-around; margin-top:20px; font-weight:700;">
+              <span>التاريخ: <span id="certPresDate"></span></span>
+              <span>كود الاعتماد: <span id="certPresCode"></span></span>
+            </div>
+            <div class="no-print" style="margin-top:18px;">
+              <button class="btn btn-accent" onclick="printSpecificCert('certPresBox')">طباعة / حفظ الشهادة كـ PDF</button>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- اختبار المعلم وإصدار الشهادة الخاصة به -->
-    <div class="card" id="teacherExamCard">
-      <h3 style="margin-top:0;">اختبار إتمام الكتاب التفاعلي وإصدار الشهادة</h3>
-      <p style="color:var(--muted);">الشهادة تُصدر باسم المعلم المسجل بالكود الخاص به بعد اجتياز الاختبار.</p>
+      <!-- 3. عارض البريزنتيشن التفاعلي (Slides) -->
+      <div id="slidesViewerPane" class="hidden">
+        <div class="card">
+          <h3 style="margin-top:0;">عارض البريزنتيشن التفاعلي (شرائح عرض نموذجية للعرض والتدريب)</h3>
+          <p style="color:var(--muted);">يستخدمه المعلم لتدريب الطلاب على شكل الشرائح المختصرة والواضحة أثناء عرض ما قرأوه بلغة عربية فصحى وثقة.</p>
 
-      <div class="quiz-item">
-        <p><strong>1. ما المدة المناسبة لقصة القراءة بصوت عالٍ للأطفال؟</strong></p>
-        <label><input type="radio" name="tq1" value="a"> من 45 إلى 60 دقيقة</label>
-        <label><input type="radio" name="tq1" value="b"> من 10 إلى 15 دقيقة</label>
-        <label><input type="radio" name="tq1" value="c"> دقيقتان فقط</label>
-      </div>
+          <div class="slide-stage">
+            <div>
+              <span class="slide-tag" id="slideBadge">شريحة 1</span>
+              <div class="slide-title" id="slideHeading">عنوان الشريحة</div>
+              <div class="slide-bullets" id="slideBody"></div>
+            </div>
+            <div class="slide-footer">
+              <span id="slideCounter">شريحة 1 من 4</span>
+              <span>رائد المستقبل • مهارات العرض والتقديم</span>
+            </div>
+          </div>
 
-      <div class="quiz-item">
-        <p><strong>2. ماذا يفعل المعلم عند مرور كلمة جديدة أثناء القراءة بصوت عالٍ؟</strong></p>
-        <label><input type="radio" name="tq2" value="a"> يقطع القصة فوراً لشرحها طويلاً</label>
-        <label><input type="radio" name="tq2" value="b"> يواصل السرد ليتأمل الطفل ويفكر، ويشرحها في وقت لاحق مناسب</label>
-        <label><input type="radio" name="tq2" value="c"> يتجاهلها ولا يناقشها أبداً</label>
-      </div>
-
-      <div class="quiz-item">
-        <p><strong>3. كيف نؤهل الطالب لعرض ما قرأه بثقة وباللغة العربية الفصحى؟</strong></p>
-        <label><input type="radio" name="tq3" value="a"> بالتدريب على التلخيص المنظم، والوقفة والصوت والالتفات، وتقديم شرائح مختصرة</label>
-        <label><input type="radio" name="tq3" value="b"> بحفظ نص طويل وقراءته من الورقة دون نظر للجمهور</label>
-        <label><input type="radio" name="tq3" value="c"> بالاكتفاء بالاختبار الإلكتروني فقط دون عرض</label>
-      </div>
-
-      <div class="quiz-item">
-        <p><strong>4. ما عدد قصص الجواز الأولي، والمتوسط، والمتقدم في تحدي القراءة؟</strong></p>
-        <label><input type="radio" name="tq4" value="a"> 10 قصص للأولي، 15 للمتوسط، 20 للمتقدم</label>
-        <label><input type="radio" name="tq4" value="b"> 5 قصص في كل مستوى</label>
-        <label><input type="radio" name="tq4" value="c"> 100 قصة في مستوى واحد</label>
-      </div>
-
-      <button class="btn" onclick="submitTeacherExam()">اعتماد الاختبار وإصدار شهادتي</button>
-      <p id="teacherExamFeedback" style="font-weight:700; margin-top:12px;"></p>
-
-      <div id="certificateBox" class="certificate-frame hidden">
-        <img src="logo.png" alt="شعار رائد المستقبل" class="cert-logo" onerror="this.style.display='none'">
-        <div style="font-weight:700; color:var(--primary);">مبادرة رائد المستقبل • Future Leader</div>
-        <div class="cert-title">شهادة إتمام وتأهيل</div>
-        <p style="margin:6px 0;">تشهد إدارة <strong>رائد المستقبل</strong> بأن:</p>
-        <div class="cert-name" id="certHolderName">اسم المعلم</div>
-        <p style="max-width:650px; margin:10px auto;">
-          قد أتم بنجاح الكتاب التفاعلي واجتاز اختبار <strong>«مبادئ رائد المستقبل، وغرس حب القراءة، ومهارات العرض والتقديم باللغة العربية الفصحى، وإدارة تحدي القراءة»</strong>.
-        </p>
-        <div style="display:flex; justify-content:space-around; margin-top:22px; flex-wrap:wrap; gap:12px; font-weight:700;">
-          <span>التاريخ: <span id="certDate"></span></span>
-          <span>كود الاعتماد: <span id="certCode"></span></span>
-        </div>
-        <div class="no-print" style="margin-top:20px;">
-          <button class="btn btn-accent" onclick="window.print()">طباعة / حفظ الشهادة كـ PDF</button>
+          <div style="display:flex; justify-content:space-between; margin-top:14px; gap:10px;">
+            <button class="btn btn-outline" onclick="changeSlide(-1)">الشريحة السابقة</button>
+            <button class="btn" onclick="changeSlide(1)">الشريحة التالية</button>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- مساحة الطالب / القراءة التفاعلية بنظام الكتاب والجوازات -->
+  <!-- مساحة الطالب -->
   <div id="studentReadingPane" class="hidden">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
@@ -314,19 +395,13 @@
           <h2 style="margin:6px 0 0;">جوازات سفر تحدي القراءة — رائد المستقبل</h2>
           <small style="color:var(--muted);" id="activeStudentInfo"></small>
         </div>
-        <button id="backToTeacherBtn" class="btn btn-outline hidden" onclick="openInteractiveCourseBook()">العودة لكتاب المعلم</button>
+        <button id="backToTeacherBtn" class="btn btn-outline hidden" onclick="openTeacherWorkspace()">العودة لمساحة المعلم</button>
       </div>
 
       <div class="grid-3" style="margin-top:16px;">
-        <div class="quiz-item">
-          <strong>الجواز الأولي (المبتدئ):</strong> 10 قصص + تلخيص قصير + عرض أمام المجموعة.
-        </div>
-        <div class="quiz-item">
-          <strong>الجواز المتوسط:</strong> 15 قصة + ربط بالخلق/المبدأ + عرض في 3 دقائق بالفصحى.
-        </div>
-        <div class="quiz-item">
-          <strong>الجواز المتقدم:</strong> 20 قصة + عرض تقديمي منظم + تصفيات تحدي القراءة.
-        </div>
+        <div class="quiz-item"><strong>الجواز الأولي (المبتدئ):</strong> 10 قصص + تلخيص قصير + عرض أمام المجموعة.</div>
+        <div class="quiz-item"><strong>الجواز المتوسط:</strong> 15 قصة + ربط بالخلق/المبدأ + عرض في 3 دقائق بالفصحى.</div>
+        <div class="quiz-item"><strong>الجواز المتقدم:</strong> 20 قصة + عرض تقديمي منظم + تصفيات تحدي القراءة.</div>
       </div>
 
       <h3 style="margin-top:18px;">اختر قصة من الكتاب التفاعلي:</h3>
@@ -350,7 +425,6 @@
 </div>
 
 <script>
-  // إدارة الأكواد (يمكن للتيم ليدر تشغيل/إيقاف أو إضافة أكواد من لوحته)
   let ACCESS_CODES = [
     { code: "LEAD-01", name: "قائد الفريق (التيم ليدر)", role: "leader", active: true },
     { code: "TCH-AHMED", name: "أ. أحمد محمود", role: "teacher", active: true },
@@ -358,101 +432,140 @@
     { code: "STU-01", name: "طالب تحدي القراءة (1)", role: "student", active: true }
   ];
 
-  // فصول الكتاب التفاعلي للمعلم
-  const COURSE_PAGES = [
+  // صفحات كورس القراءة وتحدي الجوازات
+  const READING_COURSE_PAGES = [
     {
-      title: "الفصل 1: مبادئ وأخلاق رائد المستقبل ونظام المجموعات",
+      title: "الوحدة 1: مبادئ وأخلاق رائد المستقبل ونظام المجموعات",
       html: `
-        <p>يقوم عمل المعلم في «رائد المستقبل» على غرس القيم والمبادئ في سلوك الطفل بشكل عملي محبب بعيداً عن الوعظ الجاف.</p>
-        <p><strong>الأخلاق الأربع الأساسية:</strong></p>
-        <div class="pill-list">
-          <span class="pill">الصدق</span><span class="pill">الأمانة</span><span class="pill">الأدب</span><span class="pill">النظام</span>
-        </div>
-        <p><strong>المبادئ السبعة الأساسية والمبادئ السبعة التطويرية:</strong></p>
-        <div class="pill-list">
-          <span class="pill">النية لله</span><span class="pill">الحب</span><span class="pill">العلم</span><span class="pill">الإتقان</span>
-          <span class="pill">الصبر</span><span class="pill">التفكر والتأمل</span><span class="pill">الأدب</span>
-          <span class="pill">المبادرة</span><span class="pill">ابدأ والنهاية في ذهنك</span><span class="pill">ترتيب الأولويات</span>
-          <span class="pill">المنفعة المشتركة</span><span class="pill">الفهم المتبادل</span><span class="pill">التعاون والتكاتف</span><span class="pill">التطوير والتجديد المستمر</span>
-        </div>
-        <div class="book-callout">
-          <strong>تطبيق عملي:</strong> يُقسّم الأطفال إلى مجموعات بقائد متغير مع كل خلق أو مبدأ، وتُربط القراءة المنزلية بتقارير الاستفادة والمكافآت.
-        </div>
+        <p><strong>الأخلاق الأربع الأساسية:</strong> الصدق، الأمانة، الأدب، النظام.</p>
+        <p><strong>المبادئ السبعة الأساسية:</strong> النية لله، الحب، العلم، الإتقان، الصبر، التفكر والتأمل، الأدب.</p>
+        <p><strong>المبادئ السبعة التطويرية:</strong> المبادرة، ابدأ والنهاية في ذهنك، ترتيب الأولويات، المنفعة المشتركة، الفهم المتبادل، التعاون والتكاتف، التطوير والتجديد المستمر.</p>
+        <div class="book-callout">تقسيم الأطفال لمجموعات بقائد متغير، وربط القراءة بالمنزل وتقارير الاستفادة والمكافآت.</div>
       `
     },
     {
-      title: "الفصل 2: فن غرس حب القراءة والقراءة بصوت عالٍ",
+      title: "الوحدة 2: فن غرس حب القراءة والقراءة بصوت عالٍ",
       html: `
-        <p>الهدف الأساسي هو جعل القراءة «وجبة رابعة» ممتعة في حياة الطفل، لا واجباً ثقيلاً.</p>
         <ul>
-          <li><strong>مدة القصة واختيارها:</strong> من 10 إلى 15 دقيقة، بمفردات مناسبة لعمر الطفل، وصور تدعم الفهم، مع استمتاع المعلم بالقصة أولاً.</li>
-          <li><strong>الأداء:</strong> قراءة العنوان والمؤلف، إشارة بدء واضحة، تعبيرات وجه حية، وتواصل بصري ممتع.</li>
-          <li><strong>تجنب خطأين شائعين:</strong> عدم حفظ النص كحكواتي جامد، وعدم قطع القراءة لشرح المفردات الغريبة أثناء السرد بل ترك الطفل يفكر ثم الشرح لاحقاً.</li>
-        </ul>
-        <div class="book-callout">
-          <strong>قاعدة الشغف:</strong> استمر بهدوء عند وجود تشتت حتى ينجذب الأطفال، وانهِ الجلسة وهم متشوقون للمزيد.
-        </div>
-      `
-    },
-    {
-      title: "الفصل 3: مهارات العرض والتقديم والثقة بالنفس بالفصحى",
-      html: `
-        <p>المعلم قدوة في الحضور والإلقاء، ويدرّب الطالب ليقدم ما قرأه أمام زملائه بثقة ولغة عربية فصحى سليمة.</p>
-        <ul>
-          <li><strong>حضور المتحدث:</strong> وقفة متزنة، نبرة صوت متدرجة وواضحة، والتفات طبيعي يشمل جميع الحضور.</li>
-          <li><strong>عرض الطالب في 3 دقائق:</strong> يلخّص القصة (الفكرة، أهم موقف، والخلق/المبدأ) بلغة عربية فصحى مبسطة مع تشجيع لطيف دون إحراج.</li>
-          <li><strong>العروض التقديمية بالذكاء الاصطناعي:</strong> تنظيم نقاط الملخص في شرائح بصرية مختصرة تساعد المتحدث ولا تحل محله.</li>
+          <li>اختيار قصة مدتها <strong>10 إلى 15 دقيقة</strong>، بمفردات مناسبة لعمر الطفل، وصور داعمة، ومتعة حقيقية للمعلم.</li>
+          <li>التحضير المسبق، قراءة العنوان والمؤلف، إشارة بدء واضحة، وتعبيرات وجه حية.</li>
+          <li><strong>قاعدتان ذهبيتان:</strong> لا تحفظ النص كحكواتي جامد، ولا تقطع السرد لشرح المفردات الغريبة أثناء القراءة بل اشرحها في وقت لاحق.</li>
+          <li>الاستمرار بهدوء عند التشتت حتى ينجذب الأطفال تلقائياً، وتركهم في شغف للمزيد.</li>
         </ul>
       `
     },
     {
-      title: "الفصل 4: إدارة تحدي القراءة (3 جوازات سفر)",
+      title: "الوحدة 3: نظام جوازات سفر تحدي القراءة (3 مستويات)",
       html: `
-        <p>يُدار تحدي القراءة عبر 3 جوازات سفر متدرجة تجمع بين القراءة على المنصة والتلخيص والعرض والاختبار:</p>
         <ul>
           <li><strong>الجواز الأولي (المبتدئ):</strong> 10 قصص + فهم أساسي + عرض بسيط أمام المجموعة.</li>
-          <li><strong>الجواز المتوسط:</strong> 15 قصة + ربط قيمي + عرض منظم في 3 دقائق بالفصحى.</li>
-          <li><strong>الجواز المتقدم:</strong> 20 قصة + عرض تقديمي + تأهل لتصفيات التحدي.</li>
+          <li><strong>الجواز المتوسط:</strong> 15 قصة + ربط بالخلق/المبدأ + عرض في 3 دقائق بالفصحى.</li>
+          <li><strong>الجواز المتقدم:</strong> 20 قصة + عرض تقديمي منظم + تصفيات التحدي.</li>
         </ul>
+      `
+    }
+  ];
+
+  // صفحات كورس العرض والتقديم (Presentation) المستقل
+  const PRESENTATION_COURSE_PAGES = [
+    {
+      title: "الوحدة 1: الثقة بالنفس وحضور المتحدث (الوقفة، الصوت، الالتفات)",
+      html: `
+        <p>الهدف أن يقف المعلم كقدوة وأن يقف الطالب أمام زملائه بثبات واطمئنان لعرض ما قرأه.</p>
+        <ul>
+          <li><strong>الوقفة المتزنة:</strong> وقفة مريحة ومتوازنة منفتحة نحو الجمهور دون انكماش أو توتر.</li>
+          <li><strong>نبرة الصوت:</strong> وضوح المخارج، وتنويع الصوت بين السرد والحوار والتأكيد دون صراخ أو همس.</li>
+          <li><strong>الالتفات وتوجيه الكلام:</strong> توزيع النظر والالتفات الهادئ بين جميع المجموعات ليشعر كل طفل أنه مشارك في الحوار.</li>
+        </ul>
+      `
+    },
+    {
+      title: "الوحدة 2: الاهتمام باللغة العربية الفصحى وتشجيع الطالب",
+      html: `
+        <p>نربط القراءة والتحدي باللغة العربية الفصحى المبسطة والجميلة في سن مبكرة.</p>
+        <ul>
+          <li>تدريب الطالب على جمل افتتاحية وختامية فصحى سهلة (مثل: <em>«أهلاً بكم أصدقائي، أشارككم اليوم خلاصة ما قرأت...»</em>).</li>
+          <li>تصحيح النطق والجمل بلطف وتشجيع حتى لا يفقد الطفل ثقته أو يخشى المشاركة.</li>
+        </ul>
+      `
+    },
+    {
+      title: "الوحدة 3: بناء البريزنتيشن (Slides) وتوظيف الذكاء الاصطناعي",
+      html: `
+        <p>نعلّم المعلم (ويتعلم الطالب أساسياته المبسطة) كيف يصنع عرضاً منظماً يدعم حديثه.</p>
+        <ul>
+          <li><strong>هيكل العرض القصير:</strong> شريحة للعنوان، شريحة للملخص، شريحة للخلق/المبدأ أو الصورة، وشريحة لسؤال أو رسالة للجمهور.</li>
+          <li><strong>دور الذكاء الاصطناعي:</strong> توليد ملخص منظم أو شرائح مختصرة من القصة، مع التزام قاعدة أن <strong>الشريحة نقاط مختصرة وليست قراءة حرفية</strong>.</li>
+        </ul>
+      `
+    },
+    {
+      title: "الوحدة 4: تطبيق العرض في تحدي القراءة وتقييم الطالب",
+      html: `
+        <p>بعد كل قصة في الجوازات الثلاثة، يقدّم الطالب ملخصه وعرضه أمام المجموعة أو الفصل.</p>
         <div class="book-callout">
-          <strong>جاهز للاختبار:</strong> انتقل الآن إلى بطاقة الاختبار بالأسفل لإصدار شهادتك الخاصة باسمك.
+          <strong>معايير التحكيم:</strong> وضوح التلخيص + استخدام اللغة العربية الفصحى + الثقة في الوقفة والصوت والالتفات + القيمة المستفادة.
         </div>
       `
     }
   ];
 
-  // قصص مقسّمة إلى صفحات داخل كتاب القراءة التفاعلي
+  // شرائح بريزنتيشن تفاعلية جاهزة للعرض
+  const DEMO_SLIDES = [
+    {
+      tag: "شريحة 1 • المقدمة",
+      heading: "كيف أعرض قصة قرأتها بثقة وفصحى؟",
+      bullets: "• أقف بثبات وألقي التحية بوضوح.<br>• ألتفت بنظري إلى زملائي.<br>• أستخدم لغة عربية فصحى سهلة ومحببة."
+    },
+    {
+      tag: "شريحة 2 • الملخص",
+      heading: "الفكرة الرئيسية وأهم موقف",
+      bullets: "• ما الفكرة الأساسية التي تدور حولها القصة؟<br>• ما الموقف الأبرز الذي لفت انتباهي؟<br>• ألخص ذلك في جمل قصيرة واضحة."
+    },
+    {
+      tag: "شريحة 3 • القيمة والأثر",
+      heading: "الخلق أو المبدأ المستفاد",
+      bullets: "• أي خلق أو مبدأ من «رائد المستقبل» ظهرت صورته؟<br>• كيف أطبقه في يومي وفي «الوجبة الرابعة»؟"
+    },
+    {
+      tag: "شريحة 4 • الخاتمة والتفاعل",
+      heading: "سؤال لزملائي وختام العرض",
+      bullets: "• أطرح سؤالاً مشوقاً يربط الزملاء بالقصة.<br>• أختم بعبارة شكر واضحة وواثقة."
+    }
+  ];
+
   const READING_BOOKS = [
     {
       title: "سر النجمة التي لا تنام (الجواز الأولي • علمية)",
       pages: [
         "في ليلة صافية، نظر سامي من نافذته إلى السماء وسأل معلمه في اليوم التالي: لماذا تلمع النجوم في الليل وتختفي في النهار؟",
-        "ابتسم المعلم وقال: النجوم لا تذهب إلى أي مكان يا سامي، لكن ضوء الشمس القوي في النهار يغطي على ضوئها البعيد، تماماً مثل مصباح صغير تضعه تحت شمس ساطعة.",
-        "<strong>سؤال وتحدي العرض:</strong> لماذا لا نرى النجوم نهاراً؟ لخّص الفكرة في جملتين باللغة العربية الفصحى وقدّمهما أمام مجموعتك."
+        "ابتسم المعلم وقال: النجوم لا تذهب إلى أي مكان يا سامي، لكن ضوء الشمس القوي في النهار يغطي على ضوئها البعيد.",
+        "<strong>تحدي العرض بالفصحى:</strong> لخّص الفكرة في جملتين باللغة العربية الفصحى وقدّمهما أمام مجموعتك بثقة."
       ]
     },
     {
       title: "حكاية ورق البردي في مصر القديمة (الجواز المتوسط • تاريخية)",
       pages: [
-        "على ضفاف نهر النيل، ابتكر المصريون القدماء طريقة ذكية لتسجيل علومهم وقصصهم وحكاياتهم للأجيال القادمة.",
-        "استخدموا سيقان نبات البردي، فشقّوها إلى شرائح رفيعة، ثم رصّوها وضغطوها حتى أصبحت أوراقاً متينة حفظت التراث آلاف السنين.",
-        "<strong>سؤال وتحدي العرض:</strong> كيف ساعدت الكتابة على ورق البردي في حفظ المعرفة؟ تحدّث في دقيقتين بفصحى واضحة أمام زملائك."
+        "على ضفاف نهر النيل، ابتكر المصريون القدماء طريقة ذكية لتسجيل علومهم وقصصهم.",
+        "استخدموا سيقان نبات البردي وصنعوا منها أوراقاً حفظت التراث والمعرفة عبر العصور.",
+        "<strong>تحدي العرض بالفصحى:</strong> تحدّث في دقيقتين أمام زملائك عن أهمية الكتابة والقراءة في حفظ التراث."
       ]
     }
   ];
 
   let currentUser = null;
-  let currentBookPage = 0;
-  let activeStoryIndex = 0;
-  let activeStoryPageIndex = 0;
+  let rcPage = 0;
+  let pcPage = 0;
+  let slideIdx = 0;
+  let stBookIdx = 0;
+  let stPageIdx = 0;
 
   function handleLogin() {
     const codeVal = document.getElementById('accessCode').value.trim().toUpperCase();
     if (!codeVal) return alert("من فضلك أدخل كود الدخول.");
-
     const found = ACCESS_CODES.find(item => item.code.toUpperCase() === codeVal);
-    if (!found) return alert("الكود غير مسجل في المنصة.");
-    if (!found.active) return alert("هذا الكود متوقف حالياً. يرجى مراجعة التيم ليدر.");
+    if (!found) return alert("الكود غير مسجل.");
+    if (!found.active) return alert("هذا الكود متوقف حالياً. راجع التيم ليدر.");
 
     currentUser = found;
     document.getElementById('loginView').classList.add('hidden');
@@ -464,18 +577,15 @@
       renderCodesTable();
     } else if (found.role === "teacher") {
       document.getElementById('userRoleLabel').textContent = `المعلم: ${found.name} • كود: ${found.code}`;
-      openInteractiveCourseBook();
-    } else if (found.role === "student") {
+      openTeacherWorkspace();
+    } else {
       document.getElementById('userRoleLabel').textContent = `${found.name} • كود: ${found.code}`;
       openStudentReadingBook(false);
     }
   }
 
-  function logout() {
-    location.reload();
-  }
+  function logout() { location.reload(); }
 
-  // إدارة الأكواد للتيم ليدر
   function renderCodesTable() {
     const tbody = document.getElementById('codesTableBody');
     tbody.innerHTML = "";
@@ -484,18 +594,13 @@
       const statusBadge = item.active
         ? `<span class="badge" style="background:#dcfce7; color:#166534;">مفعل</span>`
         : `<span class="badge" style="background:#fee2e2; color:#991b1b;">موقوف</span>`;
-      const toggleBtnText = item.active ? "إيقاف الكود" : "تشغيل الكود";
-      const toggleBtnClass = item.active ? "btn-danger" : "btn-success";
-
       const tr = document.createElement('tr');
       tr.innerHTML = `
         <td><strong>${item.code}</strong></td>
         <td>${item.name}</td>
         <td>${roleAr}</td>
         <td>${statusBadge}</td>
-        <td>
-          ${item.role === "leader" ? "—" : `<button class="btn btn-sm ${toggleBtnClass}" onclick="toggleCodeStatus(${idx})">${toggleBtnText}</button>`}
-        </td>
+        <td>${item.role === "leader" ? "—" : `<button class="btn btn-sm ${item.active ? 'btn-danger' : 'btn-success'}" onclick="toggleCodeStatus(${idx})">${item.active ? 'إيقاف الكود' : 'تشغيل الكود'}</button>`}</td>
       `;
       tbody.appendChild(tr);
     });
@@ -506,138 +611,175 @@
     const name = document.getElementById('newCodeName').value.trim();
     const role = document.getElementById('newCodeRole').value;
     if (!code || !name) return alert("أدخل الكود والاسم أولاً.");
-    if (ACCESS_CODES.some(c => c.code.toUpperCase() === code)) return alert("هذا الكود موجود بالفعل.");
-
+    if (ACCESS_CODES.some(c => c.code.toUpperCase() === code)) return alert("الكود موجود مسبقاً.");
     ACCESS_CODES.push({ code, name, role, active: true });
     document.getElementById('newCodeId').value = "";
     document.getElementById('newCodeName').value = "";
     renderCodesTable();
   }
 
-  function toggleCodeStatus(index) {
-    ACCESS_CODES[index].active = !ACCESS_CODES[index].active;
+  function toggleCodeStatus(idx) {
+    ACCESS_CODES[idx].active = !ACCESS_CODES[idx].active;
     renderCodesTable();
   }
 
-  // الكتاب التفاعلي للمعلم
-  function openInteractiveCourseBook() {
+  function openTeacherWorkspace() {
     document.getElementById('leaderPane').classList.add('hidden');
     document.getElementById('studentReadingPane').classList.add('hidden');
-    document.getElementById('teacherCoursePane').classList.remove('hidden');
+    document.getElementById('teacherWorkspacePane').classList.remove('hidden');
     document.getElementById('activeTeacherInfo').textContent = `المستخدم الحالي: ${currentUser.name} (${currentUser.code})`;
-    currentBookPage = 0;
-    renderBookPage();
+    renderRcPage();
+    renderPcPage();
+    renderSlide();
   }
 
-  function renderBookPage() {
-    const page = COURSE_PAGES[currentBookPage];
-    document.getElementById('bookPageTitle').textContent = page.title;
-    document.getElementById('bookPageIndicator').textContent = `صفحة ${currentBookPage + 1} من ${COURSE_PAGES.length}`;
-    document.getElementById('bookPageContent').innerHTML = page.html;
-    document.getElementById('bookProgressFill').style.width = `${((currentBookPage + 1) / COURSE_PAGES.length) * 100}%`;
-    document.getElementById('prevPageBtn').disabled = currentBookPage === 0;
-    document.getElementById('nextPageBtn').disabled = currentBookPage === COURSE_PAGES.length - 1;
+  function switchTeacherTab(tabName) {
+    ['readingCourse', 'presentationCourse', 'slidesViewer'].forEach(t => {
+      document.getElementById(t + 'Pane').classList.toggle('hidden', t !== tabName);
+    });
+    document.getElementById('tabReadingCourse').classList.toggle('active', tabName === 'readingCourse');
+    document.getElementById('tabPresentationCourse').classList.toggle('active', tabName === 'presentationCourse');
+    document.getElementById('tabSlidesViewer').classList.toggle('active', tabName === 'slidesViewer');
   }
 
-  function changeBookPage(delta) {
-    const next = currentBookPage + delta;
-    if (next >= 0 && next < COURSE_PAGES.length) {
-      currentBookPage = next;
-      renderBookPage();
-    }
+  function renderRcPage() {
+    const p = READING_COURSE_PAGES[rcPage];
+    document.getElementById('rcPageTitle').textContent = p.title;
+    document.getElementById('rcPageIndicator').textContent = `صفحة ${rcPage + 1} من ${READING_COURSE_PAGES.length}`;
+    document.getElementById('rcPageContent').innerHTML = p.html;
+    document.getElementById('rcProgressFill').style.width = `${((rcPage + 1) / READING_COURSE_PAGES.length) * 100}%`;
+    document.getElementById('rcPrevBtn').disabled = rcPage === 0;
+    document.getElementById('rcNextBtn').disabled = rcPage === READING_COURSE_PAGES.length - 1;
   }
 
-  function submitTeacherExam() {
-    const q1 = document.querySelector('input[name="tq1"]:checked')?.value;
-    const q2 = document.querySelector('input[name="tq2"]:checked')?.value;
-    const q3 = document.querySelector('input[name="tq3"]:checked')?.value;
-    const q4 = document.querySelector('input[name="tq4"]:checked')?.value;
-    if (!q1 || !q2 || !q3 || !q4) return alert("من فضلك أجب عن جميع الأسئلة الأربعة.");
+  function changeRcPage(d) {
+    if (rcPage + d >= 0 && rcPage + d < READING_COURSE_PAGES.length) { rcPage += d; renderRcPage(); }
+  }
 
-    let score = 0;
-    if (q1 === 'b') score++;
-    if (q2 === 'b') score++;
-    if (q3 === 'a') score++;
-    if (q4 === 'a') score++;
+  function renderPcPage() {
+    const p = PRESENTATION_COURSE_PAGES[pcPage];
+    document.getElementById('pcPageTitle').textContent = p.title;
+    document.getElementById('pcPageIndicator').textContent = `صفحة ${pcPage + 1} من ${PRESENTATION_COURSE_PAGES.length}`;
+    document.getElementById('pcPageContent').innerHTML = p.html;
+    document.getElementById('pcProgressFill').style.width = `${((pcPage + 1) / PRESENTATION_COURSE_PAGES.length) * 100}%`;
+    document.getElementById('pcPrevBtn').disabled = pcPage === 0;
+    document.getElementById('pcNextBtn').disabled = pcPage === PRESENTATION_COURSE_PAGES.length - 1;
+  }
 
-    const fb = document.getElementById('teacherExamFeedback');
-    if (score >= 3) {
-      fb.style.color = "#166534";
-      fb.textContent = `أحسنت! نتيجتك ${score} من 4، وتم إصدار شهادتك باسم: ${currentUser.name}.`;
-      document.getElementById('certHolderName').textContent = currentUser.name;
-      document.getElementById('certDate').textContent = new Date().toLocaleDateString('ar-EG');
-      document.getElementById('certCode').textContent = currentUser.code;
-      document.getElementById('certificateBox').classList.remove('hidden');
-      document.getElementById('certificateBox').scrollIntoView({ behavior: 'smooth' });
+  function changePcPage(d) {
+    if (pcPage + d >= 0 && pcPage + d < PRESENTATION_COURSE_PAGES.length) { pcPage += d; renderPcPage(); }
+  }
+
+  function renderSlide() {
+    const s = DEMO_SLIDES[slideIdx];
+    document.getElementById('slideBadge').textContent = s.tag;
+    document.getElementById('slideHeading').textContent = s.heading;
+    document.getElementById('slideBody').innerHTML = s.bullets;
+    document.getElementById('slideCounter').textContent = `شريحة ${slideIdx + 1} من ${DEMO_SLIDES.length}`;
+  }
+
+  function changeSlide(d) {
+    if (slideIdx + d >= 0 && slideIdx + d < DEMO_SLIDES.length) { slideIdx += d; renderSlide(); }
+  }
+
+  function issueCert(courseType) {
+    if (courseType === 'reading') {
+      const q1 = document.querySelector('input[name="rq1"]:checked')?.value;
+      const q2 = document.querySelector('input[name="rq2"]:checked')?.value;
+      const q3 = document.querySelector('input[name="rq3"]:checked')?.value;
+      if (!q1 || !q2 || !q3) return alert("أجب عن جميع أسئلة كورس القراءة.");
+      let score = (q1 === 'a') + (q2 === 'b') + (q3 === 'a');
+      const msg = document.getElementById('rcExamMsg');
+      if (score >= 2) {
+        msg.style.color = "#166534";
+        msg.textContent = `مبارك! نتيجتك ${score} من 3 وتم إصدار شهادة كورس القراءة باسم ${currentUser.name}.`;
+        document.getElementById('certReadingName').textContent = currentUser.name;
+        document.getElementById('certReadingDate').textContent = new Date().toLocaleDateString('ar-EG');
+        document.getElementById('certReadingCode').textContent = currentUser.code;
+        document.getElementById('certReadingBox').classList.remove('hidden');
+      } else {
+        msg.style.color = "#dc2626";
+        msg.textContent = `نتيجتك ${score} من 3. راجع فصول الكورس وأعد المحاولة.`;
+      }
     } else {
-      fb.style.color = "#dc2626";
-      fb.textContent = `نتيجتك ${score} من 4. راجع صفحات الكتاب التفاعلي بالأعلى وأعد المحاولة.`;
+      const q1 = document.querySelector('input[name="pq1"]:checked')?.value;
+      const q2 = document.querySelector('input[name="pq2"]:checked')?.value;
+      const q3 = document.querySelector('input[name="pq3"]:checked')?.value;
+      if (!q1 || !q2 || !q3) return alert("أجب عن جميع أسئلة كورس العرض والتقديم.");
+      let score = (q1 === 'a') + (q2 === 'a') + (q3 === 'a');
+      const msg = document.getElementById('pcExamMsg');
+      if (score >= 2) {
+        msg.style.color = "#166534";
+        msg.textContent = `مبارك! نتيجتك ${score} من 3 وتم إصدار شهادة كورس العرض والتقديم باسم ${currentUser.name}.`;
+        document.getElementById('certPresName').textContent = currentUser.name;
+        document.getElementById('certPresDate').textContent = new Date().toLocaleDateString('ar-EG');
+        document.getElementById('certPresCode').textContent = currentUser.code;
+        document.getElementById('certPresBox').classList.remove('hidden');
+      } else {
+        msg.style.color = "#dc2626";
+        msg.textContent = `نتيجتك ${score} من 3. راجع فصول الكورس وأعد المحاولة.`;
+      }
     }
   }
 
-  // كتاب القراءة التفاعلي للطالب
-  function openStudentBookForPreview() {
-    openStudentReadingBook(true);
+  function printSpecificCert(boxId) {
+    document.querySelectorAll('.certificate-frame').forEach(el => el.classList.remove('printing-cert'));
+    document.getElementById(boxId).classList.add('printing-cert');
+    window.print();
   }
 
-  function openStudentReadingBook(showBackToTeacher) {
-    document.getElementById('teacherCoursePane').classList.add('hidden');
+  function openStudentReadingBook(showBack) {
+    document.getElementById('teacherWorkspacePane').classList.add('hidden');
     document.getElementById('studentReadingPane').classList.remove('hidden');
     document.getElementById('activeStudentInfo').textContent = `المستخدم: ${currentUser.name} (${currentUser.code})`;
-    document.getElementById('backToTeacherBtn').classList.toggle('hidden', !showBackToTeacher);
+    document.getElementById('backToTeacherBtn').classList.toggle('hidden', !showBack);
 
     const listEl = document.getElementById('studentStoriesList');
     listEl.innerHTML = "";
-    READING_BOOKS.forEach((book, idx) => {
-      const box = document.createElement('div');
-      box.className = 'quiz-item';
-      box.innerHTML = `
-        <strong>${book.title}</strong><br>
-        <button class="btn btn-sm" style="margin-top:8px;" onclick="selectStudentStory(${idx})">فتح الكتاب التفاعلي</button>
-      `;
-      listEl.appendChild(box);
+    READING_BOOKS.forEach((b, i) => {
+      const div = document.createElement('div');
+      div.className = 'quiz-item';
+      div.innerHTML = `<strong>${b.title}</strong><br><button class="btn btn-sm" style="margin-top:8px;" onclick="selectStStory(${i})">فتح الكتاب التفاعلي</button>`;
+      listEl.appendChild(div);
     });
   }
 
-  function selectStudentStory(idx) {
-    activeStoryIndex = idx;
-    activeStoryPageIndex = 0;
+  function selectStStory(i) {
+    stBookIdx = i;
+    stPageIdx = 0;
     document.getElementById('studentBookReader').classList.remove('hidden');
-    renderStudentStoryPage();
+    renderStPage();
   }
 
-  function renderStudentStoryPage() {
-    const book = READING_BOOKS[activeStoryIndex];
-    document.getElementById('stStoryTitle').textContent = book.title;
-    document.getElementById('stStoryPageLabel').textContent = `صفحة ${activeStoryPageIndex + 1} من ${book.pages.length}`;
-    document.getElementById('stStoryPageBody').innerHTML = `<p style="font-size:1.15rem;">${book.pages[activeStoryPageIndex]}</p>`;
+  function renderStPage() {
+    const b = READING_BOOKS[stBookIdx];
+    document.getElementById('stStoryTitle').textContent = b.title;
+    document.getElementById('stStoryPageLabel').textContent = `صفحة ${stPageIdx + 1} من ${b.pages.length}`;
+    document.getElementById('stStoryPageBody').innerHTML = `<p style="font-size:1.15rem;">${b.pages[stPageIdx]}</p>`;
   }
 
-  function changeStoryPage(delta) {
-    const book = READING_BOOKS[activeStoryIndex];
-    const next = activeStoryPageIndex + delta;
-    if (next >= 0 && next < book.pages.length) {
-      activeStoryPageIndex = next;
-      renderStudentStoryPage();
-    }
+  function changeStoryPage(d) {
+    const b = READING_BOOKS[stBookIdx];
+    if (stPageIdx + d >= 0 && stPageIdx + d < b.pages.length) { stPageIdx += d; renderStPage(); }
   }
 
   function speakCurrentStory() {
     if (!('speechSynthesis' in window)) return alert("المتصفح لا يدعم القراءة الصوتية.");
     window.speechSynthesis.cancel();
-    const rawText = READING_BOOKS[activeStoryIndex].pages[activeStoryPageIndex].replace(/<[^>]*>/g, '');
-    const utter = new SpeechSynthesisUtterance(rawText);
-    utter.lang = 'ar-SA';
-    utter.rate = 0.9;
-    window.speechSynthesis.speak(utter);
+    const txt = READING_BOOKS[stBookIdx].pages[stPageIdx].replace(/<[^>]*>/g, '');
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = 'ar-SA';
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
   }
 
-  // مولّد برومبت القصص للتيم ليدر
-  function buildStoryPrompt() {
+  function buildLeaderPrompt() {
     const topic = document.getElementById('genTopic').value || "موضوع القصة";
-    const level = document.getElementById('genLevel').value;
-    const cat = document.getElementById('genCategory').value;
-    const prompt = `اكتب قصة تربوية للأطفال في المرحلة الابتدائية ضمن منصة futureleader حول: "${topic}" (${cat} - مستوى ${level})، مقسّمة إلى 3 صفحات متدرجة مع سؤال وتحدي عرض باللغة العربية الفصحى، بصيغة JSON جاهزة للإضافة.`;
+    const type = document.getElementById('genType').value;
+    const meta = document.getElementById('genMeta').value || "الجواز الأولي";
+    const prompt = type === "slides"
+      ? `صمّم عرضاً تقديمياً (Presentation) من 4 شرائح مختصرة وواضحة للطلاب في منصة futureleader حول: "${topic}" (${meta})، مع التركيز على الثقة واللغة العربية الفصحى المبسطة.`
+      : `اكتب قصة تربوية للأطفال في المرحلة الابتدائية ضمن منصة futureleader حول: "${topic}" (${meta})، مقسّمة إلى 3 صفحات مع تحدٍ للعرض باللغة العربية الفصحى.`;
     document.getElementById('generatedPromptOutput').value = prompt;
   }
 </script>
